@@ -34,14 +34,26 @@ Change any of this in `config.toml`. Prices and deals are saved in `data/`.
 - SerpApi reads Google's pages, so results can change or stop without warning.
 - Fares may not include bags and can change before anyone books.
 
+## Code map
+
+| File in `flight_deals/` | Job |
+|---|---|
+| `track.py` | Runs the daily check |
+| `serpapi.py` | Searches for fares |
+| `deals.py` | Decides which fares are deals |
+| `storage.py` | Reads and writes `data/` |
+| `telegram.py` | Posts deals to Telegram |
+| `site.py`, `template.html` | Build the homepage |
+| `fares.py`, `formatting.py`, `web.py`, `settings.py` | Shared pieces |
+
 ## Run it yourself
 
 Needs Python 3.11 or later.
 
 ```sh
 export SERPAPI_KEY=your-key
-python tracker.py
-python build_site.py    # writes _site/index.html
+python -m flight_deals.track
+python -m flight_deals.site    # writes _site/index.html
 ```
 
 Run the tests, which use no searches, with `pip install pytest`, then `pytest`.

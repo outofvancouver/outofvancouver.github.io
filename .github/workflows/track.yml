@@ -34,7 +34,7 @@ jobs:
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: python tracker.py
+        run: python -m flight_deals.track
 
       - name: Save price history
         if: ${{ !cancelled() && github.event_name != 'push' }}
@@ -50,7 +50,7 @@ jobs:
 
       - name: Build site
         if: ${{ !cancelled() }}
-        run: python build_site.py
+        run: python -m flight_deals.site
       - uses: actions/upload-pages-artifact@v5
         if: ${{ !cancelled() }}
         with:

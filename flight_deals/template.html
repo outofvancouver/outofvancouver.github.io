@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{TITLE}}: unusually cheap flights</title>
+<title>${title}: unusually cheap flights</title>
 <meta name="description" content="Unusually cheap round trips from Vancouver, checked every day.">
 <style>
 :root {
@@ -55,16 +55,15 @@ footer { margin-top: 3rem; font-size: .93rem; }
 </head>
 <body>
 <header>
-<h1>{{TITLE}}</h1>
-<p class="lead">Unusually cheap round trips from YVR to anywhere. Prices are in {{CURRENCY}}.</p>
-{{TELEGRAM}}
+<h1>${title}</h1>
+<p class="lead">Unusually cheap round trips from YVR to anywhere. Prices are in ${currency}.</p>
+${telegram}
 </header>
 <main>
 <h2>Latest deals</h2>
-{{DEALS}}
+${deals}
 <h2>Cheapest fare to each destination</h2>
-<p class="soft">{{CHECKED}}</p>
-{{FARES}}
+${fares}
 </main>
 <footer>Fares change quickly and may not include bags. Check the final price before you book. This site doesn't sell tickets and isn't affiliated with any airline, airport or search engine.</footer>
 <script>
