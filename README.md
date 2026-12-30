@@ -9,7 +9,7 @@ Checks fares from Vancouver to everywhere once a day and publishes the unusually
 3. Create a free [SerpApi](https://serpapi.com/users/sign_up) account. Add your key under **Settings > Secrets and variables > Actions** as `SERPAPI_KEY`. Secrets stay hidden even in a public repo.
 4. Open **Actions > Track fares and publish site > Run workflow**.
 
-The site appears at `https://<your-username>.github.io/<repo-name>/` and updates every morning.
+The site is at <https://outofvancouver.github.io> and updates every morning.
 
 ### Optional: Telegram channel
 
