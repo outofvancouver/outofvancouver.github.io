@@ -1,3 +1,6 @@
+site_title = "Out of Vancouver"
+telegram_channel = ""   # optional public channel, e.g. "outofvancouver"
+
 origin = "YVR"          # add more airports with commas, e.g. "YVR,YXX"
 currency = "CAD"
 travel_duration = 2     # 1 = weekend, 2 = one week, 3 = two weeks
@@ -11,12 +14,12 @@ searches_per_run = 6
 min_discount = 0.30
 min_history_days = 14   # days of prices needed before trusting the median
 history_days = 90       # how far back to look
-realert_days = 7        # don't repeat a deal within this many days,
+repeat_days = 7         # don't repeat a deal within this many days,
                         # unless it drops at least another 10%
 
 # Until there is enough history, a fare is a deal when it is under these limits.
 # They are starting guesses for round trips in CAD, so change them to suit you.
-# Countries not listed get no early alerts. To give them a limit, uncomment:
+# Countries not listed get no early deals. To give them a limit, uncomment:
 # default_max_price = 700
 
 [[regions]]

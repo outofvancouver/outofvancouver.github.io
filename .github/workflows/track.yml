@@ -1,17 +1,16 @@
-name: Track fares
+name: Track fares and publish site
 
 on:
   schedule:
     - cron: "17 14 * * *"   # 14:17 UTC daily (early morning in Vancouver)
+  push:
+    branches: [main]        # rebuilds the site only; uses no searches
   workflow_dispatch:
-    inputs:
-      test_email:
-        description: Only send a test email (uses no searches)
-        type: boolean
-        default: false
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency: track-fares
 
@@ -19,28 +18,26 @@ jobs:
   track:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     env:
       TZ: America/Vancouver
-      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-      EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
-      EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
-      EMAIL_TO: ${{ secrets.EMAIL_TO }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
-      - name: Send test email
-        if: ${{ inputs.test_email }}
-        run: python tracker.py --test-email
-
       - name: Find deals
-        if: ${{ !inputs.test_email }}
+        if: ${{ github.event_name != 'push' }}
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python tracker.py
 
       - name: Save price history
-        if: ${{ !cancelled() && !inputs.test_email }}
+        if: ${{ !cancelled() && github.event_name != 'push' }}
         run: |
           [ -d data ] || exit 0
           git config user.name "github-actions[bot]"
@@ -50,3 +47,14 @@ jobs:
           git commit -m "Update price history"
           git pull --rebase
           git push
+
+      - name: Build site
+        if: ${{ !cancelled() }}
+        run: python build_site.py
+      - uses: actions/upload-pages-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        if: ${{ !cancelled() }}

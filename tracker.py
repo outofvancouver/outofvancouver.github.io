@@ -1,10 +1,8 @@
-"""Track fares from one airport to everywhere and email the unusually cheap ones."""
+"""Track fares from one airport to everywhere and record the unusually cheap ones."""
 
-import argparse
 import csv
 import json
 import os
-import smtplib
 import sys
 import tomllib
 import urllib.error
@@ -12,7 +10,6 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 from datetime import date, timedelta
-from email.message import EmailMessage
 from pathlib import Path
 from statistics import median
 
@@ -22,7 +19,7 @@ PRICE_FIELDS = [
     "seen_on", "code", "name", "country", "start_date", "end_date",
     "price", "stops", "duration", "airline",
 ]
-ALERT_FIELDS = ["sent_on", "code", "travel_month", "price"]
+DEAL_FIELDS = [*PRICE_FIELDS, "reason"]
 
 
 class FetchError(Exception):
@@ -168,26 +165,26 @@ def find_deals(rows, history, config):
         else:
             cap = price_cap(row["country"], config)
             if cap is not None and row["price"] <= cap:
-                reason = f"under your ${cap:,.0f} limit (still learning normal prices)"
+                reason = f"Under our ${cap:,.0f} limit for this region"
                 deals.append({**row, "reason": reason})
     return sorted(deals, key=lambda d: d["price"])
 
 
-def drop_recent_alerts(deals, alerts, today, config):
-    """Skip deals already emailed lately, unless the price fell a lot further."""
-    first = (today - timedelta(days=config["realert_days"])).isoformat()
+def drop_repeats(deals, published, today, config):
+    """Skip deals already published lately, unless the price fell a lot further."""
+    first = (today - timedelta(days=config["repeat_days"])).isoformat()
     lowest = {}
-    for alert in alerts:
-        if alert["sent_on"] > first:
-            key = (alert["code"], alert["travel_month"])
-            lowest[key] = min(alert["price"], lowest.get(key, alert["price"]))
+    for deal in published:
+        if deal["seen_on"] > first:
+            key = fare_key(deal)
+            lowest[key] = min(deal["price"], lowest.get(key, deal["price"]))
     return [
         d for d in deals
         if fare_key(d) not in lowest or d["price"] <= lowest[fare_key(d)] * 0.9
     ]
 
 
-# ---------- Emailing ----------
+# ---------- Publishing ----------
 
 def flights_link(deal, origin):
     query = f"Flights from {origin} to {deal['code']} on {deal['start_date']}"
@@ -196,43 +193,50 @@ def flights_link(deal, origin):
     return "https://www.google.com/travel/flights?" + urllib.parse.urlencode({"q": query})
 
 
-def format_deals(deals, config):
-    blocks = []
+def stops_text(stops):
+    return {"": "", "0": "nonstop", "1": "1 stop"}.get(str(stops), f"{stops} stops")
+
+
+def telegram_messages(deals, config, limit=4000):
+    """Format deals as text, split to fit Telegram's message size limit."""
+    messages = [""]
     for d in deals:
         dates = d["start_date"] + (f" to {d['end_date']}" if d["end_date"] else "")
-        stops = {"": "", "0": ", nonstop", "1": ", 1 stop"}.get(
-            str(d["stops"]), f", {d['stops']} stops")
-        blocks.append(
-            f"{d['name']}, {d['country']} ({d['code']}): "
-            f"${d['price']:,.0f} {config['currency']} round trip\n"
-            f"  {d['reason']}\n"
-            f"  {dates}, {d['airline'] or 'airline not listed'}{stops}\n"
-            f"  {flights_link(d, config['origin'])}"
-        )
-    footer = "Fares change quickly. Check the final price and bag fees before you book."
-    return "\n\n".join([*blocks, footer])
+        details = ", ".join(x for x in (dates, d["airline"], stops_text(d["stops"])) if x)
+        block = (f"{d['name']}, {d['country']}: ${d['price']:,.0f} {config['currency']} round trip\n"
+                 f"{d['reason']}\n{details}\n{flights_link(d, config['origin'])}\n\n")
+        if len(messages[-1]) + len(block) > limit:
+            messages.append("")
+        messages[-1] += block
+    return [m.strip() for m in messages]
 
 
-def send_email(subject, body):
-    """Send with Gmail SMTP. Returns False if email isn't set up."""
-    user = os.environ.get("EMAIL_ADDRESS")
-    password = os.environ.get("EMAIL_APP_PASSWORD")
-    if not user or not password:
-        return False
-    message = EmailMessage()
-    message["Subject"] = subject
-    message["From"] = user
-    message["To"] = os.environ.get("EMAIL_TO") or user
-    message.set_content(body)
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
-        smtp.login(user, password)
-        smtp.send_message(message)
+def post_to_telegram(deals, config):
+    """Post to the public channel. Returns False if it is set up but failed."""
+    channel = config.get("telegram_channel", "").lstrip("@")
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not channel or not token:
+        return True
+    for text in telegram_messages(deals, config):
+        data = urllib.parse.urlencode({
+            "chat_id": f"@{channel}", "text": text,
+            "link_preview_options": '{"is_disabled": true}',
+        }).encode()
+        try:
+            url = f"https://api.telegram.org/bot{token}/sendMessage"
+            with urllib.request.urlopen(url, data, timeout=30):
+                pass
+        except OSError as err:
+            # Never print the URL: it contains the bot token.
+            status = getattr(err, "code", type(err).__name__)
+            print(f"Telegram post failed ({status})", file=sys.stderr)
+            return False
     return True
 
 
 # ---------- Main ----------
 
-def run(config, data_dir, today, api_key, fetch=fetch_month, send=send_email):
+def run(config, data_dir, today, api_key, fetch=fetch_month, post=post_to_telegram):
     rows, failures = [], 0
     months = months_to_scan(today, config["searches_per_run"])
     for month in months:
@@ -254,42 +258,17 @@ def run(config, data_dir, today, api_key, fetch=fetch_month, send=send_email):
     history = load_history(data_dir, today, config["history_days"])
     append_csv(data_dir / f"prices-{today:%Y-%m}.csv", PRICE_FIELDS, rows)
 
-    alerts_path = data_dir / "alerts.csv"
+    deals_path = data_dir / "deals.csv"
     deals = find_deals(rows, history, config)
-    deals = drop_recent_alerts(deals, read_csv(alerts_path), today, config)
+    deals = drop_repeats(deals, read_csv(deals_path), today, config)
+    append_csv(deals_path, DEAL_FIELDS, deals)
     print(f"Saved {len(rows)} fares; {len(deals)} new deals")
 
-    if deals:
-        body = format_deals(deals, config)
-        print("\n" + body)
-        plural = "s" if len(deals) != 1 else ""
-        subject = (f"{len(deals)} flight deal{plural} from {config['origin']}: "
-                   f"{deals[0]['name']} ${deals[0]['price']:,.0f}")
-        if send(subject, body):
-            # Recorded only after sending, so a failed email is retried next run.
-            append_csv(alerts_path, ALERT_FIELDS, [
-                {"sent_on": today.isoformat(), "code": d["code"],
-                 "travel_month": d["start_date"][:7], "price": d["price"]}
-                for d in deals
-            ])
-        else:
-            print("\nEmail isn't set up, so these deals were only printed.")
-    return 1 if failures == len(months) else 0
+    posted = post(deals, config) if deals else True
+    return 1 if failures == len(months) or not posted else 0
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--test-email", action="store_true",
-                        help="send a test email without using any searches")
-    args = parser.parse_args()
-
-    if args.test_email:
-        if send_email("Flight tracker test", "Your flight tracker can email you."):
-            print("Test email sent.")
-            return 0
-        print("Set EMAIL_ADDRESS and EMAIL_APP_PASSWORD first.", file=sys.stderr)
-        return 1
-
     api_key = os.environ.get("SERPAPI_KEY")
     if not api_key:
         print("Set SERPAPI_KEY first. See README.md.", file=sys.stderr)
