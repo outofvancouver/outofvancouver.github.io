@@ -1,5 +1,6 @@
 """Build the homepage from the saved fares and deals."""
 
+import shutil
 from datetime import timedelta
 from html import escape
 from pathlib import Path
@@ -17,13 +18,14 @@ from flight_deals.settings import DATA_DIR, SITE_DIR, load_config, local_today
 from flight_deals.storage import FareStore
 
 TEMPLATE_PATH = Path(__file__).parent / "template.html"
+ASSETS_DIR = Path(__file__).parent / "assets"
 DAYS_TO_SHOW_DEALS = 14
 
 
 def main():
     config = load_config()
     page = build_page(FareStore(DATA_DIR), config, local_today(config))
-    SITE_DIR.mkdir(exist_ok=True)
+    shutil.copytree(ASSETS_DIR, SITE_DIR, dirs_exist_ok=True)
     (SITE_DIR / "index.html").write_text(page, encoding="utf-8")
 
 

@@ -43,7 +43,7 @@ Change any of this in `config.toml`. Prices and deals are saved in `data/`.
 | `deals.py` | Decides which fares are deals |
 | `storage.py` | Reads and writes `data/` |
 | `telegram.py` | Posts deals to Telegram |
-| `site.py`, `template.html` | Build the homepage |
+| `site.py`, `template.html`, `assets/` | Build the homepage and its icons |
 | `fares.py`, `formatting.py`, `web.py`, `settings.py` | Shared pieces |
 
 ## Run it yourself
