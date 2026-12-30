@@ -21,8 +21,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
-    env:
-      TZ: America/Vancouver
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -2,12 +2,11 @@
 
 import os
 import sys
-from datetime import date
 
 from flight_deals.deals import find_deals, without_repeats
 from flight_deals.fares import cheapest_by
 from flight_deals.serpapi import months_to_search, search_fares
-from flight_deals.settings import DATA_DIR, load_config
+from flight_deals.settings import DATA_DIR, load_config, local_today
 from flight_deals.storage import FareStore
 from flight_deals.telegram import post_deals
 from flight_deals.web import RequestError
@@ -17,7 +16,8 @@ def main():
     api_key = os.environ.get("SERPAPI_KEY")
     if not api_key:
         sys.exit("Set SERPAPI_KEY first. See README.md.")
-    config, today = load_config(), date.today()
+    config = load_config()
+    today = local_today(config)
 
     fares = collect_fares(config, api_key, today)
     if not fares:

@@ -1,5 +1,6 @@
 site_title = "Out of Vancouver"
-telegram_channel = ""   # optional public channel, without the @
+timezone = "America/Vancouver"
+telegram_channel = "outofvancouver"   # without the @; leave empty to turn Telegram off
 
 origin = "YVR"          # add more airports with commas, e.g. "YVR,YXX"
 currency = "CAD"

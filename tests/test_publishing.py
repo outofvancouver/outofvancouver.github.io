@@ -24,5 +24,5 @@ def test_page_builds_before_the_first_check(store, config, today):
 
 
 def test_telegram_button_needs_a_channel(store, config, today):
-    assert "t.me" not in build_page(store, config, today)
+    assert "t.me" not in build_page(store, config | {"telegram_channel": ""}, today)
     assert "t.me/example" in build_page(store, config | {"telegram_channel": "example"}, today)
