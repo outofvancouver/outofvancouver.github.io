@@ -1,0 +1,52 @@
+origin = "YVR"          # add more airports with commas, e.g. "YVR,YXX"
+currency = "CAD"
+travel_duration = 2     # 1 = weekend, 2 = one week, 3 = two weeks
+stops = 0               # 0 = any, 1 = nonstop, 2 = up to 1 stop, 3 = up to 2 stops
+
+# Each search uses 1 of SerpApi's 250 free monthly searches.
+# 6 a day is at most 186 a month, which leaves room for manual runs. Maximum: 6.
+searches_per_run = 6
+
+# A fare is a deal when it is this far below its usual (median) price.
+min_discount = 0.30
+min_history_days = 14   # days of prices needed before trusting the median
+history_days = 90       # how far back to look
+realert_days = 7        # don't repeat a deal within this many days,
+                        # unless it drops at least another 10%
+
+# Until there is enough history, a fare is a deal when it is under these limits.
+# They are starting guesses for round trips in CAD, so change them to suit you.
+# Countries not listed get no early alerts. To give them a limit, uncomment:
+# default_max_price = 700
+
+[[regions]]
+name = "Canada"
+max_price = 150
+countries = ["Canada"]
+
+[[regions]]
+name = "United States"
+max_price = 200
+countries = ["United States"]
+
+[[regions]]
+name = "Mexico and Caribbean"
+max_price = 400
+countries = ["Mexico", "Cuba", "Dominican Republic", "Jamaica", "The Bahamas"]
+
+[[regions]]
+name = "Europe"
+max_price = 650
+countries = [
+  "United Kingdom", "Ireland", "France", "Germany", "Netherlands", "Spain",
+  "Portugal", "Italy", "Switzerland", "Austria", "Greece", "Denmark",
+  "Norway", "Sweden", "Iceland",
+]
+
+[[regions]]
+name = "Asia"
+max_price = 800
+countries = [
+  "Japan", "South Korea", "Taiwan", "Hong Kong", "China", "Thailand",
+  "Vietnam", "Philippines", "Singapore", "Malaysia", "Indonesia", "India",
+]
