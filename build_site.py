@@ -1,22 +1,14 @@
-"""Build the public homepage and RSS feed from the saved prices and deals."""
+"""Build the public homepage from the saved prices and deals."""
 
-import os
 import sys
 import tomllib
-from datetime import date, datetime, timedelta, timezone
-from email.utils import format_datetime
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
 import tracker
 
 SHOW_DEALS_FOR_DAYS = 14
-
-
-def site_url():
-    """https://owner.github.io/repo/, worked out from the repo running this."""
-    owner, _, repo = os.environ.get("GITHUB_REPOSITORY", "example/example").partition("/")
-    return f"https://{owner.lower()}.github.io/{repo}/"
 
 
 def latest_prices(data_dir):
@@ -63,18 +55,16 @@ def fare_item(row, config, note=""):
 </a></li>"""
 
 
-def build_page(deals, last_day, fares, config, url):
-    feed = f"{url}feed.xml"
+def build_page(deals, last_day, fares, config):
     channel = config.get("telegram_channel", "").lstrip("@")
-    telegram = (f'<a class="button" href="https://t.me/{escape(channel)}">Join on Telegram</a>'
-                if channel else "")
+    telegram = (f'<p class="actions"><a class="button" href="https://t.me/{escape(channel)}">'
+                "Get deals on Telegram</a></p>" if channel else "")
     if deals:
         deal_html = '<ul class="fares deals">' + "\n".join(
             fare_item(d, config, f"{d['reason']}. Found {pretty(d['seen_on'])}.") for d in deals
         ) + "</ul>"
     else:
-        deal_html = ("<p>Nothing unusually cheap in the last two weeks. "
-                     "Subscribe to hear when something turns up.</p>")
+        deal_html = "<p>Nothing unusually cheap in the last two weeks.</p>"
     if fares:
         fares_html = f"""<label for="filter">Filter by city, country or airport code</label>
 <input id="filter" type="search" autocomplete="off">
@@ -86,7 +76,7 @@ def build_page(deals, last_day, fares, config, url):
         checked = "The first check hasn't run yet."
     template = (tracker.ROOT / "template.html").read_text(encoding="utf-8")
     for name, value in {
-        "TITLE": escape(config["site_title"]), "FEED": escape(feed),
+        "TITLE": escape(config["site_title"]),
         "TELEGRAM": telegram, "CHECKED": checked, "CURRENCY": escape(config["currency"]),
         "DEALS": deal_html, "FARES": fares_html,
     }.items():
@@ -94,42 +84,16 @@ def build_page(deals, last_day, fares, config, url):
     return template
 
 
-def build_feed(deals, config, url):
-    items = []
-    for d in deals:
-        found = datetime.fromisoformat(d["seen_on"]).replace(hour=15, tzinfo=timezone.utc)
-        title = f"{d['name']}, {d['country']}: ${d['price']:,.0f} {config['currency']} round trip"
-        text = f"{d['reason']}. {trip_dates(d)}. Fares change quickly, so check the final price."
-        guid = f"{d['seen_on']}-{d['code']}-{d['start_date']}-{d['price']:.0f}"
-        items.append(f"""<item>
-<title>{escape(title)}</title>
-<link>{escape(tracker.flights_link(d, config['origin']))}</link>
-<guid isPermaLink="false">{escape(guid)}</guid>
-<pubDate>{format_datetime(found)}</pubDate>
-<description>{escape(text)}</description>
-</item>""")
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-<title>{escape(config['site_title'])}</title>
-<link>{escape(url)}</link>
-<description>Unusually cheap flights from Vancouver</description>
-<atom:link href="{escape(url)}feed.xml" rel="self" type="application/rss+xml"/>
-{''.join(items)}
-</channel></rss>
-"""
-
-
-def build(config, data_dir, out_dir, today, url):
+def build(config, data_dir, out_dir, today):
     deals = recent_deals(data_dir, today)
     last_day, fares = latest_prices(data_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    page = build_page(deals, last_day, fares, config, url)
+    page = build_page(deals, last_day, fares, config)
     (out_dir / "index.html").write_text(page, encoding="utf-8")
-    (out_dir / "feed.xml").write_text(build_feed(deals, config, url), encoding="utf-8")
     print(f"Built site with {len(deals)} deals and {len(fares)} destinations")
 
 
 if __name__ == "__main__":
     settings = tomllib.loads((tracker.ROOT / "config.toml").read_text(encoding="utf-8"))
     output = Path(sys.argv[1]) if len(sys.argv) > 1 else tracker.ROOT / "_site"
-    build(settings, tracker.ROOT / "data", output, date.today(), site_url())
+    build(settings, tracker.ROOT / "data", output, date.today())

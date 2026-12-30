@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}: unusually cheap flights</title>
 <meta name="description" content="Unusually cheap round trips from Vancouver, checked every day.">
-<link rel="alternate" type="application/rss+xml" title="{{TITLE}}" href="{{FEED}}">
 <style>
 :root {
   color-scheme: light dark;
@@ -31,9 +30,8 @@ p { margin: .75rem 0; max-width: 38rem; }
 .button {
   min-height: 2.75rem; padding: .6rem 1.1rem; border: 1px solid var(--accent); border-radius: .4rem;
   background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600;
-  text-decoration: none; cursor: pointer;
+  text-decoration: none;
 }
-.button.second { background: transparent; color: var(--accent); }
 .fares { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .fares li { border-bottom: 1px solid var(--line); }
 .fares a {
@@ -59,11 +57,7 @@ footer { margin-top: 3rem; font-size: .93rem; }
 <header>
 <h1>{{TITLE}}</h1>
 <p class="lead">Unusually cheap round trips from YVR to anywhere. Prices are in {{CURRENCY}}.</p>
-<div class="actions">
 {{TELEGRAM}}
-<button class="button second" id="copy" data-feed="{{FEED}}">Copy RSS feed link</button>
-</div>
-<p class="soft" id="status" role="status">Paste the feed link into any RSS reader to get new deals automatically.</p>
 </header>
 <main>
 <h2>Latest deals</h2>
@@ -74,15 +68,6 @@ footer { margin-top: 3rem; font-size: .93rem; }
 </main>
 <footer>Fares change quickly and may not include bags. Check the final price before you book. This site doesn't sell tickets and isn't affiliated with any airline, airport or search engine.</footer>
 <script>
-const copy = document.getElementById('copy'), status = document.getElementById('status');
-copy.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(copy.dataset.feed);
-    status.textContent = 'Feed link copied. Paste it into your RSS reader.';
-  } catch {
-    status.textContent = 'Copy this link: ' + copy.dataset.feed;
-  }
-});
 const filter = document.getElementById('filter');
 filter?.addEventListener('input', () => {
   const term = filter.value.trim().toLowerCase();

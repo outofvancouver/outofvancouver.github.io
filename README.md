@@ -1,6 +1,6 @@
 # Out of Vancouver
 
-Checks fares from Vancouver to everywhere once a day and publishes the unusually cheap ones on a public homepage with an RSS feed. It runs free on GitHub Actions and GitHub Pages, and uses only Python's standard library.
+Checks fares from Vancouver to everywhere once a day and publishes the unusually cheap ones on a public homepage. It runs free on GitHub Actions and GitHub Pages, and uses only Python's standard library.
 
 ## Setup
 
@@ -16,7 +16,7 @@ The site appears at `https://<your-username>.github.io/<repo-name>/` and updates
 1. In Telegram, message **@BotFather**, send `/newbot`, and copy the token.
 2. Create a **public** channel and add the bot as an admin that can post.
 3. Add the token as a repo secret named `TELEGRAM_BOT_TOKEN`.
-4. Set `telegram_channel` in `config.toml` to the channel's name. The site then shows a join button.
+4. Set `telegram_channel` in `config.toml` to the channel's name. The site then shows a join button. Without a channel, people can only see deals by visiting the site.
 
 ## How it decides
 
@@ -41,7 +41,7 @@ Needs Python 3.11 or later.
 ```sh
 export SERPAPI_KEY=your-key
 python tracker.py
-python build_site.py    # writes _site/index.html and _site/feed.xml
+python build_site.py    # writes _site/index.html
 ```
 
 Run the tests, which use no searches, with `pip install pytest`, then `pytest`.

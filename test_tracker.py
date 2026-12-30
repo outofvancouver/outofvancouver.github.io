@@ -1,6 +1,5 @@
 import tomllib
 from datetime import date, timedelta
-from xml.etree import ElementTree
 
 import build_site
 import tracker
@@ -97,13 +96,11 @@ def test_site_shows_deals_and_escapes_names(tmp_path):
     tracker.run(CONFIG, tmp_path / "data", TODAY, "key", fetch=lambda *_: [bad],
                 post=lambda *_: True)
     out = tmp_path / "site"
-    build_site.build(CONFIG, tmp_path / "data", out, TODAY, "https://me.github.io/x/")
+    build_site.build(CONFIG, tmp_path / "data", out, TODAY)
     page = (out / "index.html").read_text()
     assert "$500" in page and "<script>alert" not in page and "{{" not in page
-    feed = ElementTree.parse(out / "feed.xml")
-    assert len(feed.findall("./channel/item")) == 1
 
 
 def test_site_builds_before_the_first_check(tmp_path):
-    build_site.build(CONFIG, tmp_path / "data", tmp_path / "site", TODAY, "https://me.github.io/x/")
+    build_site.build(CONFIG, tmp_path / "data", tmp_path / "site", TODAY)
     assert "first check" in (tmp_path / "site" / "index.html").read_text()
