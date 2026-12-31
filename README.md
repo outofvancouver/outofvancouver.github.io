@@ -23,6 +23,7 @@ The site is at <https://outofvancouver.github.io> and updates every morning.
 1. In Telegram, send your bot any message.
 2. Within a day, open **Actions > Track fares and publish site > Run workflow** and choose `send-chat-ids`. The bot replies with your chat ID.
 3. Add it as a repo secret named `TELEGRAM_OWNER_CHAT_ID`.
+4. Run the workflow again with `test-alert`. It fails on purpose, and the bot should message you.
 
 ## How it decides
 

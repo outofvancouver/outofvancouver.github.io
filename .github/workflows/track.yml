@@ -11,7 +11,7 @@ on:
       task:
         description: What to run
         type: choice
-        options: [daily, nonstop, send-chat-ids, publish]
+        options: [daily, nonstop, send-chat-ids, test-alert, publish]
         default: daily
 
 permissions:
@@ -58,6 +58,10 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python -m flight_deals.owner_alerts send-chat-ids
+
+      - name: Fail on purpose to test the alert
+        if: ${{ env.TASK == 'test-alert' }}
+        run: exit 1
 
       - name: Save price history
         if: ${{ !cancelled() && env.TASK != 'publish' }}
