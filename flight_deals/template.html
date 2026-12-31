@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}: unusually cheap flights</title>
 <meta name="description" content="Unusually cheap round trips from Vancouver, checked every day.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${site_url}">
+<meta property="og:title" content="${title}: unusually cheap flights">
+<meta property="og:description" content="Unusually cheap round trips from Vancouver, checked every day.">
+<meta property="og:image" content="${site_url}/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A seaplane over the Lions Gate Bridge at sunset">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -52,6 +61,8 @@ p { margin: .75rem 0; max-width: 38rem; }
 summary { padding: .9rem 0; font-size: 1.1rem; cursor: pointer; }
 summary:hover strong { text-decoration: underline; }
 summary .soft { margin-left: .5rem; font-size: .93rem; }
+.expired .price { color: var(--soft); text-decoration: line-through; }
+.expired .note { color: var(--soft); }
 .badge {
   margin-left: .25rem; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 1rem;
   color: var(--accent); font-size: .8rem; font-weight: 600; white-space: nowrap;
@@ -84,8 +95,13 @@ ${fares}
 const filter = document.getElementById('filter');
 const nonstop = document.getElementById('nonstop');
 
+// Matches how the page's search text is prepared: lowercase, without accents.
+function searchable(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+}
+
 function showMatches() {
-  const term = filter.value.trim().toLowerCase();
+  const term = searchable(filter.value.trim());
   let anyShown = false;
   for (const region of document.querySelectorAll('.region')) {
     const shown = [...region.querySelectorAll('li')].filter((fare) => {

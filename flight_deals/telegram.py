@@ -44,14 +44,25 @@ def roundup_message(fares, config):
     ])
 
 
-def send_message(text, channel, bot_token):
+def send_message(text, chat_id, bot_token):
     data = urlencode({
-        "chat_id": f"@{channel}",
+        "chat_id": chat_id,
         "text": text,
         "parse_mode": "HTML",
         "link_preview_options": '{"is_disabled": true}',
     }).encode()
-    request_json(f"https://api.telegram.org/bot{bot_token}/sendMessage", data)
+    request_json(_api_url("sendMessage", bot_token), data)
+
+
+def recent_private_chat_ids(bot_token):
+    """People who messaged the bot in the last day, which is all Telegram keeps."""
+    updates = request_json(_api_url("getUpdates", bot_token))["result"]
+    chats = (update.get("message", {}).get("chat", {}) for update in updates)
+    return {chat["id"] for chat in chats if chat.get("type") == "private"}
+
+
+def _api_url(method, bot_token):
+    return f"https://api.telegram.org/bot{bot_token}/{method}"
 
 
 def _describe_deal(deal, origin):

@@ -18,6 +18,12 @@ The site is at <https://outofvancouver.github.io> and updates every morning.
 3. Add the token as a repo secret named `TELEGRAM_BOT_TOKEN`.
 4. Set `telegram_channel` in `config.toml` to the channel's name. The site then shows a join button. Without a channel, people can only see deals by visiting the site.
 
+### Optional: private alerts when a run fails
+
+1. In Telegram, send your bot any message.
+2. Within a day, open **Actions > Track fares and publish site > Run workflow** and choose `send-chat-ids`. The bot replies with your chat ID.
+3. Add it as a repo secret named `TELEGRAM_OWNER_CHAT_ID`.
+
 ## How it decides
 
 - Each run searches 7 regions for the cheapest fare to each destination in the next 6 months.
@@ -46,6 +52,7 @@ Change any of this in `config.toml`. Prices and deals are saved in `data/`.
 | `deals.py` | Decides which fares are deals |
 | `storage.py` | Reads and writes `data/` |
 | `telegram.py` | Posts deals to Telegram |
+| `owner_alerts.py` | Messages you privately when a run fails |
 | `site.py`, `template.html`, `assets/` | Build the homepage and its icons |
 | `fares.py`, `formatting.py`, `flags.py`, `web.py`, `settings.py` | Shared pieces |
 

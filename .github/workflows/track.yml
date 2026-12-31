@@ -8,10 +8,11 @@ on:
     branches: [main]        # rebuilds the site only; uses no searches
   workflow_dispatch:
     inputs:
-      nonstop_check:
-        description: Only update which places have nonstop flights (7 searches)
-        type: boolean
-        default: false
+      task:
+        description: What to run
+        type: choice
+        options: [daily, nonstop, send-chat-ids, publish]
+        default: daily
 
 permissions:
   contents: write
@@ -25,7 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      NONSTOP_CHECK: ${{ github.event.schedule == '47 15 1,15 * *' || inputs.nonstop_check == true }}
+      TASK: >-
+        ${{ github.event_name == 'push' && 'publish'
+        || inputs.task
+        || github.event.schedule == '47 15 1,15 * *' && 'nonstop'
+        || 'daily' }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -36,20 +41,26 @@ jobs:
           python-version: "3.13"
 
       - name: Find deals
-        if: ${{ github.event_name != 'push' && env.NONSTOP_CHECK != 'true' }}
+        if: ${{ env.TASK == 'daily' }}
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python -m flight_deals.track
 
       - name: Check nonstop flights
-        if: ${{ env.NONSTOP_CHECK == 'true' }}
+        if: ${{ env.TASK == 'nonstop' }}
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python -m flight_deals.check_nonstops
 
+      - name: Send chat IDs
+        if: ${{ env.TASK == 'send-chat-ids' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python -m flight_deals.owner_alerts send-chat-ids
+
       - name: Save price history
-        if: ${{ !cancelled() && github.event_name != 'push' }}
+        if: ${{ !cancelled() && env.TASK != 'publish' }}
         run: |
           [ -d data ] || exit 0
           git config user.name "github-actions[bot]"
@@ -70,3 +81,11 @@ jobs:
       - uses: actions/deploy-pages@v5
         id: deploy
         if: ${{ !cancelled() }}
+
+      - name: Alert the owner
+        if: ${{ failure() }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m flight_deals.owner_alerts failed

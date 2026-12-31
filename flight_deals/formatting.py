@@ -1,5 +1,6 @@
 """Describe fares in words, for both the website and Telegram."""
 
+import unicodedata
 from urllib.parse import urlencode
 
 
@@ -35,6 +36,12 @@ def format_reason(deal):
 
 def format_region_title(name):
     return name[:1].upper() + name[1:]
+
+
+def searchable(text):
+    """Lowercase without accents, so that "cancun" finds Cancún."""
+    letters = unicodedata.normalize("NFD", text.lower())
+    return "".join(letter for letter in letters if not unicodedata.combining(letter))
 
 
 def google_flights_url(fare, origin):

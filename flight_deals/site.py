@@ -15,6 +15,7 @@ from flight_deals.formatting import (
     format_region_title,
     format_trip,
     google_flights_url,
+    searchable,
 )
 from flight_deals.settings import DATA_DIR, SITE_DIR, load_config, local_today
 from flight_deals.storage import FareStore
@@ -22,6 +23,7 @@ from flight_deals.storage import FareStore
 TEMPLATE_PATH = Path(__file__).parent / "template.html"
 ASSETS_DIR = Path(__file__).parent / "assets"
 DAYS_TO_SHOW_DEALS = 14
+EXPIRED_ABOVE = 1.1  # a deal has expired once the price is over 10% higher
 
 
 def main():
@@ -37,10 +39,11 @@ def build_page(store, config, today):
     template = Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
     return template.substitute(
         title=escape(config["site_title"]),
+        site_url=escape(config["site_url"]),
         currency=escape(config["currency"]),
         telegram=_telegram_button(config["telegram_channel"]),
         deals=_deals_section(
-            _current_deals(store.deals(), today), nonstop_airports, config["origin"]),
+            _current_deals(store.deals(), today), fares, nonstop_airports, config["origin"]),
         fares=_fares_section(fares, nonstop_airports, config),
     )
 
@@ -61,7 +64,12 @@ def _current_deals(deals, today):
     """Recent deals that can still be booked, newest first and then cheapest."""
     cutoff = today - timedelta(days=DAYS_TO_SHOW_DEALS)
     current = [deal for deal in deals if deal.seen_on >= cutoff and deal.departs >= today]
-    return sorted(current, key=lambda deal: (-deal.seen_on.toordinal(), deal.price))
+    newest_per_airport = {
+        deal.airport: deal for deal in sorted(current, key=lambda deal: deal.seen_on)
+    }
+    return sorted(
+        newest_per_airport.values(),
+        key=lambda deal: (-deal.seen_on.toordinal(), deal.price))
 
 
 def _telegram_button(channel):
@@ -71,16 +79,33 @@ def _telegram_button(channel):
             "Get deals on Telegram</a></p>")
 
 
-def _deals_section(deals, nonstop_airports, origin):
+def _deals_section(deals, fares, nonstop_airports, origin):
     if not deals:
         return "<p>Nothing unusually cheap in the last two weeks.</p>"
-    items = [
-        _fare_item(
-            deal, nonstop_airports, origin,
-            note=f"{format_reason(deal)}. Found {format_date(deal.seen_on)}.")
-        for deal in deals
-    ]
-    return f'<ul class="fares deals">{"".join(items)}</ul>'
+    fares_now = {fare.airport: fare for fare in fares}
+    active, expired = [], []
+    for deal in deals:
+        fare_now = fares_now.get(deal.airport)
+        is_expired = _is_expired(deal, fare_now)
+        note = f"{format_reason(deal)}. {_deal_status(deal, fare_now)}"
+        item = _fare_item(deal, nonstop_airports, origin, note, is_expired)
+        (expired if is_expired else active).append(item)
+    return f'<ul class="fares deals">{"".join(active + expired)}</ul>'
+
+
+def _is_expired(deal, fare_now):
+    return fare_now is None or fare_now.price > deal.price * EXPIRED_ABOVE
+
+
+def _deal_status(deal, fare_now):
+    found = f"Found {format_date(deal.seen_on)}"
+    if fare_now is None:
+        return f"{found}, but not seen in the latest check."
+    if fare_now.seen_on == deal.seen_on:
+        return f"{found}."
+    if fare_now.price == deal.price:
+        return f"{found}, still {format_price(deal.price)} in the latest check."
+    return f"{found}, now from {format_price(fare_now.price)}."
 
 
 def _fares_section(fares, nonstop_airports, config):
@@ -117,13 +142,13 @@ def _region_group(name, fares, nonstop_airports, origin):
 <ul class="fares">{items}</ul></details>"""
 
 
-def _fare_item(fare, nonstop_airports, origin, note=""):
+def _fare_item(fare, nonstop_airports, origin, note="", is_expired=False):
     has_nonstop = fare.is_nonstop or fare.airport in nonstop_airports
-    search_text = f"{format_place(fare)} {fare.airport} {fare.region}".lower()
+    search_text = searchable(f"{format_place(fare)} {fare.airport} {fare.region}")
     note_html = f'<span class="note">{escape(note)}</span>' if note else ""
     badge = f'<span class="badge">{_nonstop_label(fare)}</span>' if has_nonstop else ""
     return f"""
-<li data-place="{escape(search_text)}"{" data-nonstop" if has_nonstop else ""}><a href="{escape(google_flights_url(fare, origin))}">
+<li data-place="{escape(search_text)}"{" data-nonstop" if has_nonstop else ""}{' class="expired"' if is_expired else ""}><a href="{escape(google_flights_url(fare, origin))}">
 <span class="price">{format_price(fare.price)}</span>
 <span class="place"><strong>{escape(fare.city)}</strong> {escape(fare.country)} {badge}</span>
 <span class="details">{escape(format_trip(fare))}</span>

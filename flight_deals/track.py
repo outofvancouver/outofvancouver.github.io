@@ -81,7 +81,7 @@ def announce(messages, channel, bot_token):
         return
     try:
         for message in messages:
-            send_message(message, channel, bot_token)
+            send_message(message, f"@{channel}", bot_token)
     except RequestError as err:
         sys.exit(f"Telegram post failed: {err}")
 

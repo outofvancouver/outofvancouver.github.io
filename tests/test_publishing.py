@@ -1,3 +1,8 @@
+from datetime import timedelta
+
+import pytest
+
+from flight_deals.formatting import searchable
 from flight_deals.site import build_page
 from flight_deals.track import save_fares
 
@@ -46,3 +51,29 @@ def test_cities_that_share_a_name_are_not_mixed_up(store, make_fare, config, tod
     ], today)
     store.replace_nonstops([make_fare(airport="PDX", stops=0, **portland)])
     assert build_page(store, config, today).count("Nonstop available") == 1
+
+
+@pytest.mark.parametrize("price_now, status, is_expired", [
+    (600.0, "still $600 in the latest check", False),
+    (640.0, "now from $640", False),
+    (900.0, "now from $900", True),
+])
+def test_deals_show_how_the_price_has_moved(
+        store, make_fare, config, today, price_now, status, is_expired):
+    save_fares([make_fare(price=600.0)], store, config, today)
+    tomorrow = today + timedelta(days=1)
+    store.add_prices([make_fare(price=price_now, seen_on=tomorrow)], tomorrow)
+    page = build_page(store, config, tomorrow)
+    assert status in page
+    assert (' class="expired"' in page) == is_expired
+
+
+def test_a_reposted_deal_is_listed_once(store, make_fare, config, today):
+    for day in (today, today + timedelta(days=8)):
+        save_fares([make_fare(price=600.0, seen_on=day)], store, config, day)
+    assert len(store.deals()) == 2
+    assert build_page(store, config, today + timedelta(days=8)).count("Under our") == 1
+
+
+def test_search_text_ignores_accents():
+    assert searchable("Cancún, Zürich, Québec") == "cancun, zurich, quebec"
