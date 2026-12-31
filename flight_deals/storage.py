@@ -11,12 +11,20 @@ class FareStore:
     def __init__(self, data_dir):
         self._data_dir = data_dir
         self._deals_path = data_dir / "deals.csv"
+        self._nonstops_path = data_dir / "nonstops.csv"
 
     def add_prices(self, fares, today):
         _append(self._data_dir / f"prices-{today:%Y-%m}.csv", Fare, fares)
 
     def add_deals(self, deals):
         _append(self._deals_path, Deal, deals)
+
+    def replace_nonstops(self, fares):
+        self._nonstops_path.unlink(missing_ok=True)
+        _append(self._nonstops_path, Fare, fares)
+
+    def nonstops(self):
+        return _read(self._nonstops_path, Fare)
 
     def deals(self):
         return _read(self._deals_path, Deal)

@@ -6,7 +6,7 @@ from dataclasses import replace
 
 from flight_deals.deals import find_deals, without_repeats
 from flight_deals.fares import cheapest_by
-from flight_deals.serpapi import search_region
+from flight_deals.serpapi import search_region, searchable_regions
 from flight_deals.settings import DATA_DIR, load_config, local_today
 from flight_deals.storage import FareStore
 from flight_deals.telegram import deals_message, roundup_message, send_message
@@ -47,10 +47,6 @@ def collect_fares(config, api_key, today):
         fares += found
     fares = assign_regions(fares, config["regions"])
     return list(cheapest_by(lambda fare: fare.airport, fares).values())
-
-
-def searchable_regions(regions):
-    return [region for region in regions if "area_id" in region]
 
 
 def assign_regions(fares, regions):

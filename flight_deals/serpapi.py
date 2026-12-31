@@ -10,6 +10,11 @@ SEARCH_URL = "https://serpapi.com/search"
 ANY_MONTH = 0  # SerpApi's value for "any time in the next 6 months"
 ROUND_TRIP = 1
 FLIGHTS_ONLY = 1
+NONSTOP_ONLY = 1
+
+
+def searchable_regions(regions):
+    return [region for region in regions if "area_id" in region]
 
 
 def search_region(region, config, api_key, today):

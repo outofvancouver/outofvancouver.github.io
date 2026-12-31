@@ -17,6 +17,15 @@ class Fare:
     stops: int | None
     airline: str
 
+    @property
+    def is_nonstop(self):
+        return self.stops == 0
+
+    @property
+    def place(self):
+        """Identifies a city across its airports, such as London's LHR and LGW."""
+        return self.city, self.country
+
 
 @dataclass(frozen=True, kw_only=True)
 class Deal(Fare):

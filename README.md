@@ -41,6 +41,7 @@ Change any of this in `config.toml`. Prices and deals are saved in `data/`.
 | File in `flight_deals/` | Job |
 |---|---|
 | `track.py` | Runs the daily check |
+| `check_nonstops.py` | Finds places with nonstop flights, twice a month |
 | `serpapi.py` | Searches for fares |
 | `deals.py` | Decides which fares are deals |
 | `storage.py` | Reads and writes `data/` |

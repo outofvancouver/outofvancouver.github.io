@@ -29,3 +29,10 @@ def test_fares_are_grouped_in_config_order(store, make_fare, config, today):
     titles = ["Western Canada", "The rest of Canada", "Europe"]
     positions = [page.index(f"<strong>{title}</strong>") for title in titles]
     assert positions == sorted(positions)
+
+
+def test_nonstop_places_are_matched_by_city(store, make_fare, config, today):
+    store.add_prices([make_fare(airport="LGW", stops=1)], today)
+    assert "Nonstop available" not in build_page(store, config, today)
+    store.replace_nonstops([make_fare(airport="LHR", stops=0)])
+    assert "Nonstop available" in build_page(store, config, today)

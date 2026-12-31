@@ -1,6 +1,6 @@
 import pytest
 
-from flight_deals import serpapi, web
+from flight_deals import check_nonstops, serpapi, web
 from flight_deals.web import RequestError
 
 EUROPE = {"name": "Europe", "area_id": "/m/02j9z"}
@@ -34,3 +34,13 @@ def test_errors_do_not_reveal_the_api_key(monkeypatch, config, today):
     with pytest.raises(RequestError) as caught:
         serpapi.search_region(EUROPE, config, "secret-key", today)
     assert "secret-key" not in str(caught.value)
+
+
+def test_nonstop_check_searches_each_region_for_nonstops(monkeypatch, make_fare, config, today):
+    def search(region, config, *_):
+        assert config["stops"] == serpapi.NONSTOP_ONLY
+        return [make_fare(region=region["name"]), make_fare(stops=1)]
+
+    monkeypatch.setattr(check_nonstops, "search_region", search)
+    fares = check_nonstops.find_nonstops(config, "key", today)
+    assert len(fares) == len(serpapi.searchable_regions(config["regions"]))

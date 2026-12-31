@@ -16,7 +16,9 @@ def format_place(fare):
 
 
 def format_trip(fare):
-    return _join(" · ", _format_dates(fare), fare.airline, _format_stops(fare.stops))
+    """Dates, airline and any stops. The website shows nonstop flights as a badge."""
+    stops = "" if fare.is_nonstop else _format_stops(fare.stops)
+    return _join(" · ", _format_dates(fare), fare.airline, stops)
 
 
 def format_short_trip(fare):

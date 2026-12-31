@@ -17,7 +17,7 @@ repeat_days = 7         # don't repeat a deal within this many days...
 repeat_discount = 0.10  # ...unless it drops at least this much further
 
 # Each region with an area_id is one search a day, and SerpApi's free plan has 250 searches a month.
-# These 7 use at most 217, which leaves room for a few manual runs.
+# These 7 use at most 217, and checking for nonstop flights twice a month uses 14 more.
 # area_id is the region's "Freebase ID" on Wikidata.
 # Until there is enough history, a fare under max_price is a deal. These limits are
 # starting guesses for round trips in CAD, so change them to suit you.

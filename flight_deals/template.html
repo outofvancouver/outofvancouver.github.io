@@ -52,9 +52,15 @@ p { margin: .75rem 0; max-width: 38rem; }
 summary { padding: .9rem 0; font-size: 1.1rem; cursor: pointer; }
 summary:hover strong { text-decoration: underline; }
 summary .soft { margin-left: .5rem; font-size: .93rem; }
+.badge {
+  margin-left: .25rem; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 1rem;
+  color: var(--accent); font-size: .8rem; font-weight: 600; white-space: nowrap;
+}
 label { display: block; margin-bottom: .35rem; }
-input {
-  width: 100%; margin-bottom: 1rem; padding: .7rem .8rem; border: 1px solid var(--soft);
+.check { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-bottom: 1rem; }
+.check input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); }
+input[type="search"] {
+  width: 100%; margin-bottom: .5rem; padding: .7rem .8rem; border: 1px solid var(--soft);
   border-radius: .4rem; background: transparent; color: inherit; font: inherit;
 }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -76,21 +82,35 @@ ${fares}
 <footer>Fares change quickly and may not include bags. Check the final price before you book. This site doesn't sell tickets and isn't affiliated with any airline, airport or search engine.</footer>
 <script>
 const filter = document.getElementById('filter');
-filter?.addEventListener('input', () => {
+const nonstop = document.getElementById('nonstop');
+
+function showMatches() {
   const term = filter.value.trim().toLowerCase();
   let anyShown = false;
   for (const region of document.querySelectorAll('.region')) {
-    let regionShown = false;
-    for (const fare of region.querySelectorAll('li')) {
-      fare.hidden = !fare.dataset.place.includes(term);
-      regionShown ||= !fare.hidden;
-    }
-    region.hidden = !regionShown;
-    region.open = regionShown && term !== '';
-    anyShown ||= regionShown;
+    const shown = [...region.querySelectorAll('li')].filter((fare) => {
+      const matches = fare.dataset.place.includes(term)
+        && (!nonstop.checked || 'nonstop' in fare.dataset);
+      fare.hidden = !matches;
+      return matches;
+    });
+    region.hidden = shown.length === 0;
+    if (region.hidden) continue;
+    anyShown = true;
+    const places = shown.length === 1 ? '1 place' : `$${shown.length} places`;
+    const cheapest = shown[0].querySelector('.price').textContent;
+    region.querySelector('.count').textContent = `$${places} from $${cheapest}`;
   }
   document.getElementById('none').hidden = anyShown;
+}
+
+filter?.addEventListener('input', () => {
+  showMatches();
+  for (const region of document.querySelectorAll('.region')) {
+    region.open = filter.value.trim() !== '';
+  }
 });
+nonstop?.addEventListener('change', showMatches);
 </script>
 </body>
 </html>

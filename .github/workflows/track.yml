@@ -3,9 +3,15 @@ name: Track fares and publish site
 on:
   schedule:
     - cron: "17 14 * * *"   # 14:17 UTC daily (early morning in Vancouver)
+    - cron: "47 15 1,15 * *"  # twice a month: which places have nonstop flights
   push:
     branches: [main]        # rebuilds the site only; uses no searches
   workflow_dispatch:
+    inputs:
+      nonstop_check:
+        description: Only update which places have nonstop flights (7 searches)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,6 +24,8 @@ jobs:
   track:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      NONSTOP_CHECK: ${{ github.event.schedule == '47 15 1,15 * *' || inputs.nonstop_check == true }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -28,11 +36,17 @@ jobs:
           python-version: "3.13"
 
       - name: Find deals
-        if: ${{ github.event_name != 'push' }}
+        if: ${{ github.event_name != 'push' && env.NONSTOP_CHECK != 'true' }}
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python -m flight_deals.track
+
+      - name: Check nonstop flights
+        if: ${{ env.NONSTOP_CHECK == 'true' }}
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python -m flight_deals.check_nonstops
 
       - name: Save price history
         if: ${{ !cancelled() && github.event_name != 'push' }}
