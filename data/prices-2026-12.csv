@@ -327,12 +327,12 @@ seen_on,region,airport,city,country,departs,returns,price,stops,airline
 2026-12-30,Oceania,PPT,Tahiti,French Polynesia,2027-02-18,2027-02-26,1655.0,1,Air France and Delta
 2026-12-30,Oceania,HBA,Hobart,Australia,2027-02-27,2027-03-06,1814.0,2,Fiji Airways and Qantas
 2026-12-30,Oceania,DRW,Darwin,Australia,2026-12-31,2027-01-06,4306.0,1,Qantas
-2026-12-30,Oceania,KOA,Kailua-Kona,United States,2027-01-21,2027-01-27,395.0,1,Delta
+2026-12-30,United States,KOA,Kailua-Kona,United States,2027-01-21,2027-01-27,395.0,1,Delta
 2026-12-30,Oceania,DUD,Dunedin,New Zealand,2027-04-01,2027-04-08,2055.0,2,Fiji Airways and Air New Zealand
 2026-12-30,Oceania,GUM,Guam,Guam,2027-02-18,2027-02-24,1964.0,2,"Alaska, Delta, and Korean Air"
 2026-12-30,Oceania,MOZ,Mo'orea,French Polynesia,2027-02-18,2027-02-26,2287.0,2,"Air France, United, Air Tahiti, and WestJet"
 2026-12-30,Oceania,BME,Broome,Australia,2026-12-31,2027-01-06,5098.0,2,Qantas
-2026-12-30,Oceania,ITO,Hilo,United States,2027-02-01,2027-02-10,944.0,2,Alaska
+2026-12-30,United States,ITO,Hilo,United States,2027-02-01,2027-02-10,944.0,2,Alaska
 2026-12-30,Oceania,IUE,Niue,Niue,2026-12-31,2027-01-08,4764.0,3,Alaska and Air New Zealand
 2026-12-30,Oceania,HTI,Hamilton Island,Australia,2026-12-31,2027-01-06,2961.0,2,Fiji Airways and Qantas
 2026-12-30,Oceania,LEA,Exmouth,Australia,2026-12-31,2027-01-06,5553.0,2,Qantas

@@ -4,7 +4,7 @@ import csv
 from dataclasses import asdict, fields
 from datetime import date, timedelta
 
-from flight_deals.fares import Deal, Fare
+from flight_deals.fares import Deal, Fare, cheapest_by
 
 
 class FareStore:
@@ -30,11 +30,12 @@ class FareStore:
         return [fare for fare in fares if first_day <= fare.seen_on < today]
 
     def latest_prices(self):
-        """Prices from the most recent day that has any."""
+        """The cheapest fare per airport on the most recent day that has any."""
         files = self._price_files()
         fares = _read(files[-1], Fare) if files else []
         last_day = max((fare.seen_on for fare in fares), default=None)
-        return [fare for fare in fares if fare.seen_on == last_day]
+        latest = (fare for fare in fares if fare.seen_on == last_day)
+        return list(cheapest_by(lambda fare: fare.airport, latest).values())
 
     def _price_files(self):
         return sorted(self._data_dir.glob("prices-*.csv"))

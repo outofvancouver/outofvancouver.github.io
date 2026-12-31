@@ -2,6 +2,7 @@
 
 import os
 import sys
+from dataclasses import replace
 
 from flight_deals.deals import find_deals, without_repeats
 from flight_deals.fares import cheapest_by
@@ -38,7 +39,17 @@ def collect_fares(config, api_key, today):
             continue
         print(f"{region['name']}: {len(found)} fares")
         fares += found
+    fares = prefer_country_regions(fares, config["regions"])
     return list(cheapest_by(lambda fare: fare.airport, fares).values())
+
+
+def prefer_country_regions(fares, regions):
+    """Google lists Hawaii under Oceania, but its fares belong with the United States."""
+    names = {region["name"] for region in regions}
+    return [
+        replace(fare, region=fare.country) if fare.country in names else fare
+        for fare in fares
+    ]
 
 
 def save_fares(fares, store, config, today):
