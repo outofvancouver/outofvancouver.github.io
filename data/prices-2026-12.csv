@@ -1,0 +1,213 @@
+seen_on,airport,city,country,departs,returns,price,stops,airline
+2026-12-30,YYZ,Toronto,Canada,2027-01-18,2027-01-25,263.0,0,Flair Airlines
+2026-12-30,SEA,Seattle,United States,2027-01-21,2027-01-27,369.0,0,Air Canada
+2026-12-30,YYC,Calgary,Canada,2027-01-07,2027-01-13,148.0,0,Flair Airlines
+2026-12-30,BOS,Boston,United States,2027-01-21,2027-01-27,410.0,2,Delta
+2026-12-30,ORD,Chicago,United States,2027-04-25,2027-05-02,464.0,1,WestJet
+2026-12-30,PDX,Portland,United States,2027-05-20,2027-05-27,545.0,0,Air Canada
+2026-12-30,YUL,Montreal,Canada,2027-01-29,2027-02-04,239.0,0,Flair Airlines
+2026-12-30,YQB,Québec City,Canada,2027-05-01,2027-05-07,461.0,2,Air Canada
+2026-12-30,YOW,Ottawa,Canada,2027-01-25,2027-02-02,335.0,1,WestJet
+2026-12-30,DTW,Detroit,United States,2027-01-22,2027-01-28,483.0,1,United
+2026-12-30,MSP,Minneapolis,United States,2027-02-19,2027-02-28,377.0,1,Alaska
+2026-12-30,YYJ,Victoria,Canada,2027-02-05,2027-02-12,147.0,0,Air North
+2026-12-30,CLE,Cleveland,United States,2027-04-12,2027-04-21,469.0,1,United
+2026-12-30,PWM,Portland,United States,2027-02-11,2027-02-19,410.0,2,Delta
+2026-12-30,MKE,Milwaukee,United States,2027-02-01,2027-02-09,603.0,1,Air Canada and United
+2026-12-30,YEG,Edmonton,Canada,2027-01-10,2027-01-16,155.0,0,Flair Airlines
+2026-12-30,MSN,Madison,United States,2027-02-08,2027-02-16,491.0,2,Delta
+2026-12-30,JNU,Juneau,United States,2027-01-29,2027-02-07,1208.0,1,Alaska
+2026-12-30,BUF,Buffalo,United States,2027-01-21,2027-01-27,389.0,2,United
+2026-12-30,BOI,Boise,United States,2027-01-29,2027-02-04,603.0,1,Delta
+2026-12-30,JAC,Jackson,United States,2027-01-23,2027-01-30,724.0,2,Delta
+2026-12-30,YWG,Winnipeg,Canada,2027-03-06,2027-03-13,169.0,0,Flair Airlines
+2026-12-30,PVD,Providence,United States,2027-02-11,2027-02-17,488.0,2,Delta
+2026-12-30,BHB,Bar Harbor,United States,2026-12-31,2027-01-06,1545.0,2,Cape Air and American
+2026-12-30,OMA,Omaha,United States,2027-01-25,2027-02-02,451.0,1,Delta
+2026-12-30,GRR,Grand Rapids,United States,2027-04-01,2027-04-09,471.0,1,Delta
+2026-12-30,ACK,Nantucket,United States,2027-01-28,2027-02-03,1070.0,2,"Cape Air, American, and Delta"
+2026-12-30,TVC,Traverse City,United States,2027-01-29,2027-02-04,807.0,2,United
+2026-12-30,ROC,Rochester,United States,2027-01-21,2027-01-27,389.0,2,United
+2026-12-30,MVY,Martha's Vineyard,United States,2026-12-31,2027-01-06,1779.0,2,Cape Air and American
+2026-12-30,DSM,Des Moines,United States,2027-04-02,2027-04-09,568.0,2,Delta
+2026-12-30,GEG,Spokane,United States,2027-01-29,2027-02-04,603.0,1,Delta
+2026-12-30,YLW,Kelowna,Canada,2027-01-21,2027-01-27,156.0,0,WestJet
+2026-12-30,BTV,Burlington,United States,2027-02-15,2027-02-23,579.0,2,United
+2026-12-30,BZN,Bozeman,United States,2027-01-29,2027-02-04,603.0,1,Delta
+2026-12-30,ALB,Albany,United States,2027-01-21,2027-01-27,587.0,2,Air Canada and United
+2026-12-30,YTP,Tofino,Canada,2027-06-17,2027-06-23,364.0,0,Harbour Air Ltd.
+2026-12-30,SYR,Syracuse,United States,2027-03-27,2027-04-02,445.0,2,United
+2026-12-30,KTN,Ketchikan,United States,2027-02-27,2027-03-06,1118.0,1,Alaska
+2026-12-30,PVC,Provincetown,United States,2026-12-31,2027-01-07,1578.0,2,Cape Air and American
+2026-12-30,YXE,Saskatoon,Canada,2027-01-21,2027-01-27,207.0,0,Air Canada
+2026-12-30,YXY,Whitehorse,Canada,2027-04-01,2027-04-09,513.0,0,Air North
+2026-12-30,YZF,Yellowknife,Canada,2027-01-28,2027-02-06,362.0,1,WestJet
+2026-12-30,YQR,Regina,Canada,2027-03-05,2027-03-11,391.0,1,WestJet
+2026-12-30,BIS,Bismarck,United States,2027-01-28,2027-02-03,880.0,2,Delta
+2026-12-30,YDA,Dawson City,Canada,2027-03-04,2027-03-10,899.0,1,Air North
+2026-12-30,YFB,Iqaluit,Canada,2027-03-08,2027-03-15,1789.0,1,Canadian North and Air Canada
+2026-12-30,YXJ,Fort St. John,Canada,2027-01-21,2027-01-29,272.0,1,WestJet
+2026-12-30,YZT,Port Hardy,Canada,2027-01-30,2027-02-06,418.0,0,Pacific Coastal Airlines
+2026-12-30,YVP,Kuujjuaq,Canada,2026-12-31,2027-01-09,4275.0,1,Canadian North and Air Canada
+2026-12-30,YVQ,Norman Wells,Canada,2026-12-31,2027-01-07,3508.0,2,Canadian North and Air Canada
+2026-12-30,YGW,Kuujjuarapik,Canada,2026-12-31,2027-01-06,4099.0,3,Air Canada and Air Creebec
+2026-12-30,ORD,Chicago,United States,2027-01-21,2027-01-29,535.0,0,Air Canada
+2026-12-30,PDX,Portland,United States,2027-01-02,2027-01-09,816.0,1,Air Canada and Delta
+2026-12-30,YQB,Québec City,Canada,2027-01-04,2027-01-13,949.0,2,Air Canada
+2026-12-30,MSP,Minneapolis,United States,2027-01-16,2027-01-23,833.0,1,Air Canada and United
+2026-12-30,YYJ,Victoria,Canada,2027-01-23,2027-02-01,156.0,0,Air North and Air Canada
+2026-12-30,CLE,Cleveland,United States,2027-01-21,2027-01-27,435.0,2,Delta
+2026-12-30,PWM,Portland,United States,2027-01-28,2027-02-03,466.0,2,Air Canada and United
+2026-12-30,MKE,Milwaukee,United States,2027-01-30,2027-02-05,620.0,1,Air Canada and United
+2026-12-30,MSN,Madison,United States,2027-01-21,2027-01-27,502.0,2,United
+2026-12-30,YWG,Winnipeg,Canada,2027-01-28,2027-02-06,187.0,0,Air Canada and Flair Airlines
+2026-12-30,PVD,Providence,United States,2027-01-16,2027-01-23,491.0,2,American
+2026-12-30,GRR,Grand Rapids,United States,2027-01-25,2027-02-02,451.0,2,Delta
+2026-12-30,DSM,Des Moines,United States,2027-01-21,2027-01-27,587.0,2,Air Canada and United
+2026-12-30,BTV,Burlington,United States,2027-01-25,2027-02-03,579.0,2,Delta
+2026-12-30,SYR,Syracuse,United States,2027-01-25,2027-02-02,470.0,2,Delta
+2026-12-30,KTN,Ketchikan,United States,2027-01-30,2027-02-06,1118.0,1,Alaska
+2026-12-30,YXY,Whitehorse,Canada,2027-01-25,2027-02-02,543.0,0,Air North
+2026-12-30,YQR,Regina,Canada,2027-01-21,2027-01-28,403.0,1,WestJet
+2026-12-30,YDA,Dawson City,Canada,2027-01-31,2027-02-06,952.0,1,Air North
+2026-12-30,YFB,Iqaluit,Canada,2027-01-29,2027-02-04,1697.0,4,Canadian North and Air Canada
+2026-12-30,YHY,Hay River,Canada,2027-01-01,2027-01-07,2034.0,2,Canadian North and Air Canada
+2026-12-30,YYZ,Toronto,Canada,2027-02-01,2027-02-08,263.0,0,Flair Airlines
+2026-12-30,SEA,Seattle,United States,2027-02-01,2027-02-07,369.0,0,Air Canada
+2026-12-30,BOS,Boston,United States,2027-02-04,2027-02-10,410.0,2,Delta
+2026-12-30,ORD,Chicago,United States,2027-02-01,2027-02-07,535.0,0,Air Canada
+2026-12-30,PDX,Portland,United States,2027-02-01,2027-02-09,480.0,1,Delta
+2026-12-30,YUL,Montreal,Canada,2027-02-01,2027-02-09,251.0,0,Flair Airlines
+2026-12-30,YYC,Calgary,Canada,2027-02-01,2027-02-07,148.0,0,Flair Airlines
+2026-12-30,YQB,Québec City,Canada,2027-02-13,2027-02-19,484.0,2,Air Canada
+2026-12-30,YOW,Ottawa,Canada,2027-02-01,2027-02-08,335.0,1,WestJet
+2026-12-30,DTW,Detroit,United States,2027-02-01,2027-02-07,483.0,1,United
+2026-12-30,CLE,Cleveland,United States,2027-02-01,2027-02-07,435.0,1,United
+2026-12-30,YEG,Edmonton,Canada,2027-02-01,2027-02-07,135.0,0,Flair Airlines
+2026-12-30,JNU,Juneau,United States,2027-02-11,2027-02-18,1208.0,1,Alaska
+2026-12-30,BUF,Buffalo,United States,2027-02-04,2027-02-10,389.0,2,Delta
+2026-12-30,BOI,Boise,United States,2027-02-01,2027-02-07,603.0,1,Delta
+2026-12-30,JAC,Jackson,United States,2027-02-01,2027-02-09,731.0,2,Delta
+2026-12-30,YWG,Winnipeg,Canada,2027-02-01,2027-02-09,207.0,0,Air Canada
+2026-12-30,OMA,Omaha,United States,2027-02-01,2027-02-09,451.0,1,Delta
+2026-12-30,GRR,Grand Rapids,United States,2027-02-08,2027-02-16,451.0,1,United
+2026-12-30,ACK,Nantucket,United States,2027-02-01,2027-02-07,1070.0,2,"Cape Air, American, and Delta"
+2026-12-30,TVC,Traverse City,United States,2027-02-04,2027-02-10,786.0,2,United
+2026-12-30,ROC,Rochester,United States,2027-02-04,2027-02-10,389.0,2,Delta
+2026-12-30,DSM,Des Moines,United States,2027-02-01,2027-02-08,587.0,1,Air Canada and United
+2026-12-30,GEG,Spokane,United States,2027-02-04,2027-02-10,603.0,1,Delta
+2026-12-30,YLW,Kelowna,Canada,2027-02-01,2027-02-07,156.0,0,WestJet
+2026-12-30,BZN,Bozeman,United States,2027-02-01,2027-02-07,603.0,1,Delta
+2026-12-30,ALB,Albany,United States,2027-02-12,2027-02-18,638.0,1,Air Canada and United
+2026-12-30,SYR,Syracuse,United States,2027-02-04,2027-02-10,499.0,2,Delta
+2026-12-30,YXE,Saskatoon,Canada,2027-02-01,2027-02-07,207.0,0,Air Canada
+2026-12-30,YXY,Whitehorse,Canada,2027-02-08,2027-02-14,533.0,0,Air North
+2026-12-30,YZF,Yellowknife,Canada,2027-02-05,2027-02-14,397.0,1,WestJet
+2026-12-30,YQR,Regina,Canada,2027-02-12,2027-02-19,397.0,1,WestJet
+2026-12-30,BIS,Bismarck,United States,2027-02-01,2027-02-07,880.0,2,Delta
+2026-12-30,YDA,Dawson City,Canada,2027-02-25,2027-03-03,899.0,1,Air North
+2026-12-30,YFB,Iqaluit,Canada,2027-02-28,2027-03-09,1789.0,3,Canadian North and Air Canada
+2026-12-30,YXJ,Fort St. John,Canada,2027-02-01,2027-02-07,251.0,0,WestJet
+2026-12-30,YZT,Port Hardy,Canada,2027-02-12,2027-02-18,418.0,0,Pacific Coastal Airlines
+2026-12-30,YVQ,Norman Wells,Canada,2027-02-04,2027-02-11,1675.0,2,Canadian North and Air Canada
+2026-12-30,YYZ,Toronto,Canada,2027-03-01,2027-03-07,263.0,0,Flair Airlines
+2026-12-30,YYC,Calgary,Canada,2027-03-01,2027-03-08,148.0,0,Flair Airlines
+2026-12-30,SEA,Seattle,United States,2027-03-04,2027-03-12,446.0,0,Alaska
+2026-12-30,BOS,Boston,United States,2027-03-28,2027-04-04,441.0,2,Delta
+2026-12-30,ORD,Chicago,United States,2027-03-04,2027-03-10,562.0,1,Alaska
+2026-12-30,PDX,Portland,United States,2027-03-14,2027-03-23,660.0,1,Air Canada and Delta
+2026-12-30,YUL,Montreal,Canada,2027-03-28,2027-04-06,251.0,0,Flair Airlines
+2026-12-30,YQB,Québec City,Canada,2027-03-04,2027-03-10,537.0,2,Air Canada
+2026-12-30,YOW,Ottawa,Canada,2027-03-01,2027-03-07,415.0,1,WestJet
+2026-12-30,DTW,Detroit,United States,2027-03-01,2027-03-07,519.0,1,Delta
+2026-12-30,MSP,Minneapolis,United States,2027-03-05,2027-03-12,383.0,1,Alaska and WestJet
+2026-12-30,YYJ,Victoria,Canada,2027-03-01,2027-03-07,156.0,0,WestJet
+2026-12-30,CLE,Cleveland,United States,2027-03-01,2027-03-09,469.0,1,United
+2026-12-30,PWM,Portland,United States,2027-03-27,2027-04-03,488.0,2,United
+2026-12-30,MKE,Milwaukee,United States,2027-03-01,2027-03-09,609.0,1,United
+2026-12-30,YEG,Edmonton,Canada,2027-03-05,2027-03-13,135.0,0,Flair Airlines
+2026-12-30,MSN,Madison,United States,2027-03-05,2027-03-11,509.0,1,United
+2026-12-30,JNU,Juneau,United States,2027-03-01,2027-03-08,1208.0,1,Alaska
+2026-12-30,BUF,Buffalo,United States,2027-03-28,2027-04-04,406.0,2,Delta
+2026-12-30,BOI,Boise,United States,2027-03-04,2027-03-10,646.0,1,Delta
+2026-12-30,JAC,Jackson,United States,2027-03-01,2027-03-09,774.0,2,Delta
+2026-12-30,PVD,Providence,United States,2027-03-01,2027-03-09,491.0,2,United
+2026-12-30,OMA,Omaha,United States,2027-03-15,2027-03-21,454.0,2,Delta
+2026-12-30,GRR,Grand Rapids,United States,2027-03-22,2027-03-30,456.0,2,United
+2026-12-30,ROC,Rochester,United States,2027-03-28,2027-04-04,405.0,2,Delta
+2026-12-30,DSM,Des Moines,United States,2027-03-28,2027-04-06,658.0,2,Delta
+2026-12-30,GEG,Spokane,United States,2027-03-01,2027-03-10,639.0,2,American
+2026-12-30,YLW,Kelowna,Canada,2027-03-12,2027-03-20,215.0,0,WestJet
+2026-12-30,BTV,Burlington,United States,2027-03-04,2027-03-10,601.0,2,United
+2026-12-30,BZN,Bozeman,United States,2027-03-01,2027-03-09,646.0,1,Delta
+2026-12-30,ALB,Albany,United States,2027-03-26,2027-04-01,614.0,2,United
+2026-12-30,KTN,Ketchikan,United States,2027-03-01,2027-03-07,1342.0,2,Alaska
+2026-12-30,YXE,Saskatoon,Canada,2027-03-01,2027-03-07,252.0,0,WestJet
+2026-12-30,YXY,Whitehorse,Canada,2027-03-26,2027-04-03,528.0,0,Air North
+2026-12-30,YZF,Yellowknife,Canada,2027-03-26,2027-04-04,487.0,1,Air Canada and WestJet
+2026-12-30,YXJ,Fort St. John,Canada,2027-03-01,2027-03-07,367.0,0,WestJet
+2026-12-30,YZT,Port Hardy,Canada,2027-03-01,2027-03-07,418.0,0,Pacific Coastal Airlines
+2026-12-30,YRT,Rankin Inlet,Canada,2027-03-01,2027-03-07,2757.0,2,Canadian North and Air Canada
+2026-12-30,YVQ,Norman Wells,Canada,2027-03-04,2027-03-11,1792.0,2,Canadian North and Air Canada
+2026-12-30,YYZ,Toronto,Canada,2027-04-01,2027-04-08,273.0,0,Flair Airlines
+2026-12-30,SEA,Seattle,United States,2027-04-01,2027-04-07,446.0,0,Alaska
+2026-12-30,BOS,Boston,United States,2027-04-01,2027-04-07,410.0,1,Delta
+2026-12-30,PDX,Portland,United States,2027-04-01,2027-04-07,502.0,1,Delta
+2026-12-30,YUL,Montreal,Canada,2027-04-04,2027-04-13,239.0,0,Flair Airlines
+2026-12-30,YYC,Calgary,Canada,2027-04-01,2027-04-07,164.0,0,Flair Airlines
+2026-12-30,YQB,Québec City,Canada,2027-04-22,2027-05-01,456.0,2,Air Canada
+2026-12-30,YOW,Ottawa,Canada,2027-04-12,2027-04-18,404.0,1,WestJet
+2026-12-30,DTW,Detroit,United States,2027-04-04,2027-04-12,513.0,1,Air Canada
+2026-12-30,MSP,Minneapolis,United States,2027-04-25,2027-05-02,476.0,1,WestJet
+2026-12-30,YYJ,Victoria,Canada,2027-04-01,2027-04-08,147.0,0,Air North
+2026-12-30,PWM,Portland,United States,2027-04-04,2027-04-13,410.0,2,Delta
+2026-12-30,MKE,Milwaukee,United States,2027-04-01,2027-04-07,609.0,1,Delta
+2026-12-30,YEG,Edmonton,Canada,2027-04-02,2027-04-09,165.0,0,Flair Airlines
+2026-12-30,MSN,Madison,United States,2027-04-01,2027-04-07,494.0,1,United
+2026-12-30,JNU,Juneau,United States,2027-04-05,2027-04-11,1220.0,2,Alaska
+2026-12-30,BUF,Buffalo,United States,2027-04-04,2027-04-13,389.0,2,Delta
+2026-12-30,BOI,Boise,United States,2027-04-24,2027-05-03,740.0,1,United
+2026-12-30,JAC,Jackson,United States,2027-04-22,2027-04-28,873.0,2,Delta
+2026-12-30,YWG,Winnipeg,Canada,2027-04-10,2027-04-19,249.0,0,Air Canada and Flair Airlines
+2026-12-30,PVD,Providence,United States,2027-04-02,2027-04-09,570.0,2,Delta and United
+2026-12-30,OMA,Omaha,United States,2027-04-01,2027-04-07,473.0,1,United
+2026-12-30,ROC,Rochester,United States,2027-04-01,2027-04-07,389.0,2,Delta
+2026-12-30,GEG,Spokane,United States,2027-04-22,2027-04-28,728.0,1,Air Canada and United
+2026-12-30,YLW,Kelowna,Canada,2027-04-01,2027-04-07,203.0,0,WestJet
+2026-12-30,BTV,Burlington,United States,2027-04-04,2027-04-13,648.0,2,United
+2026-12-30,BZN,Bozeman,United States,2027-04-16,2027-04-25,740.0,2,Delta
+2026-12-30,ALB,Albany,United States,2027-04-05,2027-04-13,600.0,2,Delta
+2026-12-30,SYR,Syracuse,United States,2027-04-01,2027-04-08,496.0,2,United
+2026-12-30,YXE,Saskatoon,Canada,2027-04-01,2027-04-07,252.0,0,Air Canada
+2026-12-30,YZF,Yellowknife,Canada,2027-04-10,2027-04-16,390.0,1,WestJet
+2026-12-30,YQR,Regina,Canada,2027-04-09,2027-04-15,391.0,1,WestJet
+2026-12-30,YDA,Dawson City,Canada,2027-04-01,2027-04-07,994.0,3,Air North
+2026-12-30,YFB,Iqaluit,Canada,2027-04-02,2027-04-08,1705.0,4,Canadian North and Air Canada
+2026-12-30,YXJ,Fort St. John,Canada,2027-04-01,2027-04-07,367.0,1,WestJet
+2026-12-30,YZT,Port Hardy,Canada,2027-04-01,2027-04-07,418.0,0,Pacific Coastal Airlines
+2026-12-30,YYZ,Toronto,Canada,2027-05-28,2027-06-03,300.0,0,Flair Airlines
+2026-12-30,SEA,Seattle,United States,2027-05-01,2027-05-08,446.0,0,Alaska
+2026-12-30,YYC,Calgary,Canada,2027-05-01,2027-05-08,177.0,0,Flair Airlines
+2026-12-30,BOS,Boston,United States,2027-05-27,2027-06-02,532.0,1,Delta
+2026-12-30,ORD,Chicago,United States,2027-05-02,2027-05-09,480.0,1,WestJet
+2026-12-30,YUL,Montreal,Canada,2027-05-30,2027-06-08,335.0,0,Flair Airlines
+2026-12-30,YOW,Ottawa,Canada,2027-05-01,2027-05-07,422.0,0,Air Canada
+2026-12-30,DTW,Detroit,United States,2027-05-01,2027-05-07,455.0,2,Air Canada
+2026-12-30,MSP,Minneapolis,United States,2027-05-02,2027-05-09,569.0,1,WestJet
+2026-12-30,YYJ,Victoria,Canada,2027-05-02,2027-05-09,147.0,0,Air North
+2026-12-30,CLE,Cleveland,United States,2027-05-02,2027-05-11,408.0,1,Air Canada
+2026-12-30,MKE,Milwaukee,United States,2027-05-02,2027-05-11,711.0,2,Delta and WestJet
+2026-12-30,YEG,Edmonton,Canada,2027-05-01,2027-05-10,171.0,0,Flair Airlines
+2026-12-30,BUF,Buffalo,United States,2027-05-03,2027-05-10,475.0,2,JetBlue and United
+2026-12-30,BOI,Boise,United States,2027-05-01,2027-05-08,736.0,1,Delta
+2026-12-30,JAC,Jackson,United States,2027-05-02,2027-05-08,883.0,2,Delta
+2026-12-30,YWG,Winnipeg,Canada,2027-05-06,2027-05-15,299.0,0,Flair Airlines
+2026-12-30,YLW,Kelowna,Canada,2027-05-01,2027-05-08,230.0,0,Air North
+2026-12-30,BZN,Bozeman,United States,2027-05-01,2027-05-08,750.0,1,Delta
+2026-12-30,YXE,Saskatoon,Canada,2027-05-01,2027-05-07,479.0,0,Air Canada
+2026-12-30,YXY,Whitehorse,Canada,2027-05-01,2027-05-08,532.0,0,Air North
+2026-12-30,YZF,Yellowknife,Canada,2027-05-01,2027-05-07,513.0,0,Air Canada
+2026-12-30,YQR,Regina,Canada,2027-05-01,2027-05-07,447.0,0,Air Canada
+2026-12-30,YDA,Dawson City,Canada,2027-05-01,2027-05-07,1044.0,1,Air North
+2026-12-30,YXJ,Fort St. John,Canada,2027-05-02,2027-05-09,375.0,0,WestJet
+2026-12-30,YZT,Port Hardy,Canada,2027-05-13,2027-05-21,418.0,0,Pacific Coastal Airlines
