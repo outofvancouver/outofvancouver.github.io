@@ -2,3 +2,7 @@ seen_on,region,airport,city,country,departs,returns,price,stops,airline,reason
 2026-12-30,Canada,YEG,Edmonton,Canada,2027-02-01,2027-02-07,135.0,0,Flair Airlines,Under our $150 limit for this region
 2026-12-30,Canada,YYJ,Victoria,Canada,2027-02-05,2027-02-12,147.0,0,Air North,Under our $150 limit for this region
 2026-12-30,Canada,YYC,Calgary,Canada,2027-01-07,2027-01-13,148.0,0,Flair Airlines,Under our $150 limit for this region
+2026-12-30,Oceania,KOA,Kailua-Kona,United States,2027-01-21,2027-01-27,395.0,1,Delta,"Under our $1,100 limit for Oceania"
+2026-12-30,Europe,CDG,Paris,France,2027-01-25,2027-01-31,594.0,1,Icelandair,Under our $650 limit for Europe
+2026-12-30,Asia,NRT,Tokyo,Japan,2027-01-10,2027-01-19,716.0,0,ZIPAIR Tokyo,Under our $800 limit for Asia
+2026-12-30,Oceania,ITO,Hilo,United States,2027-02-01,2027-02-10,944.0,2,Alaska,"Under our $1,100 limit for Oceania"
