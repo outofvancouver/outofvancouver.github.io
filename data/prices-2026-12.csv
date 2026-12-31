@@ -347,3 +347,273 @@ seen_on,region,airport,city,country,departs,returns,price,stops,airline
 2026-12-30,Oceania,RAB,Rabaul,Papua New Guinea,2026-12-31,2027-01-06,14699.0,3,"Cathay Pacific, Air Niugini, and United"
 2026-12-30,Oceania,ROR,Koror,Palau,2027-02-27,2027-03-06,1888.0,2,Alaska and China Airlines
 2026-12-30,Oceania,RTA,Rotuma,Fiji,2027-01-18,2027-01-27,2192.0,2,Air Canada and Fiji Airways
+2026-12-31,the rest of Canada,YYZ,Toronto,Canada,2027-01-18,2027-01-25,263.0,0,Flair Airlines
+2026-12-31,Western Canada,YYC,Calgary,Canada,2027-01-07,2027-01-13,164.0,0,Flair Airlines
+2026-12-31,the rest of Canada,YUL,Montreal,Canada,2027-01-29,2027-02-04,239.0,0,Flair Airlines
+2026-12-31,the rest of Canada,YOW,Ottawa,Canada,2027-01-25,2027-02-02,327.0,1,WestJet
+2026-12-31,the rest of Canada,YQB,Québec City,Canada,2027-02-01,2027-02-09,450.0,2,Air Canada
+2026-12-31,Western Canada,YYJ,Victoria,Canada,2027-02-05,2027-02-12,147.0,0,Air North
+2026-12-31,Western Canada,YEG,Edmonton,Canada,2027-01-11,2027-01-17,165.0,0,Flair Airlines
+2026-12-31,the rest of Canada,YHZ,Halifax,Canada,2027-02-08,2027-02-14,382.0,1,WestJet
+2026-12-31,Western Canada,YWG,Winnipeg,Canada,2027-01-23,2027-01-30,169.0,0,Flair Airlines
+2026-12-31,the rest of Canada,YYT,St. John's,Canada,2027-01-25,2027-02-02,430.0,1,WestJet
+2026-12-31,Western Canada,YLW,Kelowna,Canada,2027-01-21,2027-01-27,156.0,0,Air Canada
+2026-12-31,Western Canada,YTP,Tofino,Canada,2027-06-17,2027-06-23,364.0,0,Harbour Air Ltd.
+2026-12-31,Western Canada,YXE,Saskatoon,Canada,2027-01-21,2027-01-27,212.0,0,Air Canada
+2026-12-31,the rest of Canada,YYG,Charlottetown,Canada,2027-04-25,2027-05-01,435.0,2,Air Canada
+2026-12-31,the rest of Canada,YHM,Hamilton,Canada,2027-01-21,2027-01-27,305.0,1,Air Canada
+2026-12-31,Western Canada,ZNA,Nanaimo,Canada,2027-03-04,2027-03-10,158.0,0,Harbour Air Ltd.
+2026-12-31,the rest of Canada,YXY,Whitehorse,Canada,2027-04-01,2027-04-07,518.0,0,Air North
+2026-12-31,Western Canada,YKA,Kamloops,Canada,2027-02-11,2027-02-17,325.0,0,Air Canada
+2026-12-31,the rest of Canada,YZF,Yellowknife,Canada,2027-01-21,2027-01-30,362.0,1,WestJet
+2026-12-31,the rest of Canada,YQT,Thunder Bay,Canada,2027-01-21,2027-01-28,262.0,1,WestJet
+2026-12-31,Western Canada,YQR,Regina,Canada,2027-03-05,2027-03-11,391.0,1,WestJet
+2026-12-31,the rest of Canada,YSJ,Saint John,Canada,2027-05-01,2027-05-07,429.0,2,Air Canada
+2026-12-31,the rest of Canada,YQG,Windsor,Canada,2027-04-26,2027-05-04,428.0,1,Air Canada
+2026-12-31,the rest of Canada,YQM,Moncton,Canada,2027-04-26,2027-05-02,443.0,2,Air Canada and WestJet
+2026-12-31,the rest of Canada,YXU,London,Canada,2027-04-12,2027-04-19,374.0,1,WestJet
+2026-12-31,Western Canada,YBL,Campbell River,Canada,2027-01-28,2027-02-06,263.0,0,Pacific Coastal Airlines
+2026-12-31,the rest of Canada,YFC,Fredericton,Canada,2027-04-30,2027-05-06,404.0,2,Air Canada
+2026-12-31,Western Canada,YYF,Penticton,Canada,2027-02-04,2027-02-12,295.0,0,Pacific Coastal Airlines
+2026-12-31,the rest of Canada,YSB,Greater Sudbury,Canada,2027-01-29,2027-02-05,672.0,1,Air Canada
+2026-12-31,the rest of Canada,YAM,Sault Ste. Marie,Canada,2027-01-29,2027-02-04,697.0,1,Air Canada
+2026-12-31,Western Canada,YXS,Prince George,Canada,2027-01-21,2027-01-30,214.0,0,Air Canada
+2026-12-31,the rest of Canada,YDA,Dawson City,Canada,2027-03-04,2027-03-10,899.0,1,Air North
+2026-12-31,the rest of Canada,YKF,Waterloo,Canada,2027-01-21,2027-01-27,305.0,1,Air Canada
+2026-12-31,the rest of Canada,YQY,Sydney,Canada,2027-04-02,2027-04-10,671.0,2,Air Canada
+2026-12-31,Western Canada,YPR,Prince Rupert,Canada,2027-01-21,2027-01-29,339.0,0,Air Canada
+2026-12-31,Western Canada,YXC,Cranbrook,Canada,2027-02-11,2027-02-18,188.0,0,Air Canada
+2026-12-31,the rest of Canada,YBG,Saguenay,Canada,2027-02-04,2027-02-11,604.0,3,Air Canada
+2026-12-31,the rest of Canada,YFB,Iqaluit,Canada,2027-04-02,2027-04-08,1705.0,4,Canadian North and Air Canada
+2026-12-31,Western Canada,YMM,Fort McMurray,Canada,2027-04-01,2027-04-07,371.0,2,Air Canada
+2026-12-31,Western Canada,YXJ,Fort St. John,Canada,2027-01-22,2027-01-28,251.0,1,WestJet
+2026-12-31,Western Canada,YBR,Brandon,Canada,2027-02-26,2027-03-07,447.0,1,WestJet
+2026-12-31,the rest of Canada,YEV,Inuvik,Canada,2027-03-04,2027-03-10,1057.0,1,Air North
+2026-12-31,the rest of Canada,YVP,Kuujjuaq,Canada,2027-01-07,2027-01-16,2773.0,2,Canadian North and Air Canada
+2026-12-31,the rest of Canada,YRT,Rankin Inlet,Canada,2027-01-07,2027-01-13,3740.0,2,Canadian North and Air Canada
+2026-12-31,the rest of Canada,YRB,Resolute,Canada,2027-01-28,2027-02-04,4635.0,5,Canadian North and Air Canada
+2026-12-31,the rest of Canada,YVQ,Norman Wells,Canada,2027-01-07,2027-01-14,2745.0,2,Canadian North and Air Canada
+2026-12-31,the rest of Canada,YOC,Old Crow,Canada,2027-01-07,2027-01-13,1739.0,2,Air North
+2026-12-31,United States,LAX,Los Angeles,United States,2027-02-14,2027-02-23,202.0,0,Flair Airlines
+2026-12-31,United States,JFK,New York,United States,2027-05-01,2027-05-08,470.0,1,WestJet
+2026-12-31,United States,HNL,Honolulu,United States,2027-04-05,2027-04-11,400.0,0,WestJet
+2026-12-31,United States,LAS,Las Vegas,United States,2027-02-08,2027-02-17,311.0,0,Air Canada
+2026-12-31,United States,IAH,Houston,United States,2027-01-14,2027-01-20,358.0,1,American and Alaska
+2026-12-31,United States,SFO,San Francisco,United States,2027-01-31,2027-02-06,246.0,0,Flair Airlines
+2026-12-31,United States,PHX,Phoenix,United States,2027-01-25,2027-02-02,248.0,0,Air Canada
+2026-12-31,United States,SEA,Seattle,United States,2027-01-21,2027-01-27,369.0,0,Air Canada
+2026-12-31,United States,SAN,San Diego,United States,2027-01-17,2027-01-23,488.0,0,Air Canada
+2026-12-31,United States,BOS,Boston,United States,2027-01-21,2027-01-27,410.0,2,Delta
+2026-12-31,United States,ORD,Chicago,United States,2027-04-25,2027-05-02,465.0,1,WestJet
+2026-12-31,United States,DCA,"Washington, D.C.",United States,2027-01-23,2027-02-01,644.0,1,Alaska
+2026-12-31,United States,MSY,New Orleans,United States,2027-02-01,2027-02-09,524.0,2,Air Canada
+2026-12-31,United States,FLL,Miami,United States,2027-04-05,2027-04-14,437.0,1,WestJet
+2026-12-31,United States,PDX,Portland,United States,2027-05-01,2027-05-08,503.0,1,Delta
+2026-12-31,United States,DEN,Denver,United States,2027-04-25,2027-05-02,523.0,1,WestJet
+2026-12-31,United States,MCO,Orlando,United States,2027-01-29,2027-02-04,384.0,1,JetBlue
+2026-12-31,United States,ATL,Atlanta,United States,2027-02-01,2027-02-08,618.0,2,WestJet
+2026-12-31,United States,PHL,Philadelphia,United States,2027-05-03,2027-05-11,485.0,1,Air Canada
+2026-12-31,United States,AUS,Austin,United States,2027-01-21,2027-01-27,714.0,1,Delta
+2026-12-31,United States,BNA,Nashville,United States,2027-01-21,2027-01-27,563.0,1,Delta
+2026-12-31,United States,CHS,Charleston,United States,2027-01-21,2027-01-27,410.0,2,United
+2026-12-31,United States,DFW,Dallas,United States,2027-01-30,2027-02-05,704.0,1,Alaska
+2026-12-31,United States,PSP,Palm Springs,United States,2027-02-18,2027-02-24,261.0,1,Air Canada and United
+2026-12-31,United States,SAT,San Antonio,United States,2027-01-24,2027-02-02,510.0,1,American
+2026-12-31,United States,TPA,Tampa,United States,2027-04-10,2027-04-17,334.0,1,WestJet
+2026-12-31,United States,SAV,Savannah,United States,2027-01-21,2027-01-27,437.0,2,Delta
+2026-12-31,United States,AVL,Asheville,United States,2027-01-21,2027-01-27,479.0,2,United
+2026-12-31,United States,STL,St. Louis,United States,2027-01-23,2027-01-29,390.0,1,Air Canada
+2026-12-31,United States,EYW,Key West,United States,2027-02-04,2027-02-10,857.0,2,Delta
+2026-12-31,United States,LIH,Kauai,United States,2027-04-12,2027-04-19,416.0,1,Delta
+2026-12-31,United States,SBA,Santa Barbara,United States,2027-01-29,2027-02-06,443.0,1,Alaska
+2026-12-31,United States,PIT,Pittsburgh,United States,2027-04-17,2027-04-26,416.0,2,Delta
+2026-12-31,United States,SLC,Salt Lake City,United States,2027-02-04,2027-02-10,741.0,1,Delta
+2026-12-31,United States,DTW,Detroit,United States,2027-02-08,2027-02-17,433.0,1,Air Canada
+2026-12-31,United States,MSP,Minneapolis,United States,2027-02-19,2027-02-28,376.0,1,Alaska
+2026-12-31,United States,SAF,Santa Fe,United States,2027-02-14,2027-02-23,899.0,1,United
+2026-12-31,United States,CLT,Charlotte,United States,2027-04-01,2027-04-07,648.0,1,Air Canada
+2026-12-31,United States,MYR,Myrtle Beach,United States,2027-01-24,2027-02-02,541.0,2,United
+2026-12-31,United States,ANC,Anchorage,United States,2027-05-07,2027-05-13,494.0,0,Air Canada
+2026-12-31,United States,PWM,Portland,United States,2027-01-23,2027-01-30,410.0,2,American
+2026-12-31,United States,JNU,Juneau,United States,2027-01-29,2027-02-07,1209.0,1,Alaska
+2026-12-31,United States,FAI,Fairbanks,United States,2027-01-21,2027-01-27,998.0,1,Delta
+2026-12-31,United States,SIT,Sitka,United States,2027-01-21,2027-01-27,1341.0,2,Alaska
+2026-12-31,Mexico,CUN,Cancún,Mexico,2027-01-18,2027-01-26,471.0,0,Flair Airlines
+2026-12-31,Mexico,MEX,Mexico City,Mexico,2027-01-17,2027-01-23,431.0,0,Flair Airlines
+2026-12-31,Mexico,PVR,Puerto Vallarta,Mexico,2027-05-29,2027-06-05,371.0,0,Flair Airlines
+2026-12-31,Mexico,OAX,Oaxaca,Mexico,2027-02-18,2027-02-24,802.0,2,United
+2026-12-31,Mexico,CZM,Cozumel,Mexico,2027-01-15,2027-01-21,769.0,2,United
+2026-12-31,Mexico,TQO,Tulum,Mexico,2027-01-08,2027-01-14,792.0,2,American and Air Canada
+2026-12-31,Mexico,MID,Merida,Mexico,2027-04-04,2027-04-12,762.0,1,Air Canada
+2026-12-31,Mexico,GDL,Guadalajara,Mexico,2027-05-29,2027-06-06,415.0,0,Flair Airlines
+2026-12-31,Mexico,MZT,Mazatlán,Mexico,2027-03-01,2027-03-08,648.0,0,WestJet
+2026-12-31,Mexico,PXM,Puerto Escondido,Mexico,2027-01-09,2027-01-16,679.0,1,WestJet
+2026-12-31,Mexico,MTY,Monterrey,Mexico,2027-02-11,2027-02-18,667.0,0,Air Canada
+2026-12-31,Mexico,SJD,San José del Cabo,Mexico,2027-03-01,2027-03-08,559.0,1,United
+2026-12-31,Mexico,QRO,Santiago de Querétaro,Mexico,2027-02-22,2027-03-01,766.0,2,United
+2026-12-31,Mexico,ACA,Acapulco,Mexico,2027-02-26,2027-03-04,836.0,2,United
+2026-12-31,Mexico,TIJ,Tijuana,Mexico,2027-03-04,2027-03-10,1006.0,1,Aeromexico
+2026-12-31,Mexico,LAP,La Paz,Mexico,2027-02-06,2027-02-13,970.0,2,Alaska
+2026-12-31,Mexico,LTO,Loreto,Mexico,2027-01-07,2027-01-14,725.0,2,American
+2026-12-31,Mexico,VER,Heroica Veracruz,Mexico,2027-02-28,2027-03-08,745.0,2,United
+2026-12-31,Mexico,SLP,San Luis Potosi,Mexico,2027-02-25,2027-03-03,780.0,2,American
+2026-12-31,Mexico,MLM,Morelia,Mexico,2027-02-25,2027-03-03,847.0,2,American
+2026-12-31,Mexico,ZIH,Ixtapa,Mexico,2027-04-08,2027-04-15,729.0,0,Air Canada
+2026-12-31,Mexico,AGU,Aguascalientes,Mexico,2027-03-04,2027-03-10,727.0,2,United
+2026-12-31,Mexico,ZLO,Manzanillo,Mexico,2027-01-28,2027-02-03,808.0,2,American
+2026-12-31,Mexico,MXL,Mexicali,Mexico,2027-02-18,2027-02-24,1078.0,1,Aeromexico
+2026-12-31,Mexico,CUU,Chihuahua,Mexico,2027-04-04,2027-04-12,802.0,2,United
+2026-12-31,Mexico,HMO,Hermosillo,Mexico,2027-01-28,2027-02-03,836.0,2,American
+2026-12-31,Mexico,TGZ,Tuxtla Gutiérrez,Mexico,2027-02-18,2027-02-24,923.0,1,Aeromexico
+2026-12-31,Mexico,VSA,Villahermosa,Mexico,2027-02-18,2027-02-24,927.0,1,Aeromexico
+2026-12-31,Mexico,BJX,Leon,Mexico,2027-02-11,2027-02-18,454.0,0,Flair Airlines
+2026-12-31,Mexico,DGO,Durango,Mexico,2027-01-14,2027-01-20,958.0,2,American
+2026-12-31,Mexico,CTM,Chetumal,Mexico,2027-03-08,2027-03-15,996.0,1,Aeromexico
+2026-12-31,Mexico,TRC,Torreón,Mexico,2027-02-25,2027-03-05,862.0,2,American
+2026-12-31,Mexico,CUL,Culiacán,Mexico,2027-01-28,2027-02-03,1045.0,1,Aeromexico
+2026-12-31,Mexico,CEN,Ciudad Obregón,Mexico,2027-01-28,2027-02-03,943.0,1,Aeromexico
+2026-12-31,the Caribbean,SLU,Saint Lucia,St. Lucia,2027-04-04,2027-04-13,1401.0,2,Air Canada and Caribbean Airlines
+2026-12-31,the Caribbean,AUA,Aruba,Aruba,2027-01-16,2027-01-22,613.0,2,Air Canada
+2026-12-31,the Caribbean,GND,Grenada,Grenada,2027-01-23,2027-02-01,766.0,2,Air Canada
+2026-12-31,the Caribbean,DOM,Dominica,Dominica,2027-02-13,2027-02-22,861.0,2,American
+2026-12-31,the Caribbean,CUR,Curaçao,Curaçao,2027-04-26,2027-05-05,674.0,1,Air Canada
+2026-12-31,the Caribbean,SJU,San Juan,Puerto Rico,2027-04-08,2027-04-17,533.0,2,Air Canada
+2026-12-31,the Caribbean,AXA,Anguilla,Anguilla,2027-01-28,2027-02-03,913.0,2,American
+2026-12-31,the Caribbean,PUJ,Punta Cana,Dominican Republic,2027-01-21,2027-01-28,683.0,1,Air Canada
+2026-12-31,the Caribbean,HAV,Havana,Cuba,2027-03-08,2027-03-14,1202.0,1,Aeromexico
+2026-12-31,the Caribbean,ANU,Antigua,Antigua & Barbuda,2027-01-14,2027-01-21,765.0,1,Air Canada
+2026-12-31,the Caribbean,NAS,Nassau,Bahamas,2027-04-01,2027-04-09,620.0,1,Air Canada
+2026-12-31,the Caribbean,SXM,Sint Maarten,Sint Maarten,2027-05-06,2027-05-14,629.0,2,Air Canada
+2026-12-31,the Caribbean,MBJ,Montego Bay,Jamaica,2027-04-08,2027-04-14,689.0,2,Air Canada
+2026-12-31,the Caribbean,BON,Bonaire,Caribbean Netherlands,2027-01-28,2027-02-03,918.0,2,American
+2026-12-31,the Caribbean,SDQ,Santo Domingo,Dominican Republic,2027-01-17,2027-01-25,756.0,1,Air Canada
+2026-12-31,the Caribbean,GCM,Grand Cayman,Cayman Islands,2027-01-14,2027-01-20,623.0,2,Air Canada
+2026-12-31,the Caribbean,STT,Saint Thomas,U.S. Virgin Islands,2027-01-30,2027-02-05,641.0,2,American
+2026-12-31,the Caribbean,OCJ,Ocho Rios,Jamaica,2027-02-01,2027-02-08,978.0,2,American
+2026-12-31,the Caribbean,SKB,Saint Kitts,St. Kitts & Nevis,2027-04-02,2027-04-10,754.0,2,Air Canada
+2026-12-31,the Caribbean,POP,Puerto Plata,Dominican Republic,2027-03-01,2027-03-09,696.0,1,WestJet
+2026-12-31,the Caribbean,BGI,Bridgetown,Barbados,2027-01-16,2027-01-24,723.0,2,Air Canada
+2026-12-31,the Caribbean,EIS,Tortola,British Virgin Islands,2027-02-08,2027-02-15,1024.0,2,American
+2026-12-31,the Caribbean,KIN,Kingston,Jamaica,2027-03-01,2027-03-08,927.0,1,WestJet
+2026-12-31,the Caribbean,TAB,Tobago,Trinidad & Tobago,2027-01-14,2027-01-21,2194.0,2,"Air Canada, Caribbean Airlines, and United"
+2026-12-31,the Caribbean,PLS,Providenciales,Turks & Caicos Islands,2027-02-25,2027-03-04,602.0,1,WestJet
+2026-12-31,the Caribbean,NEV,Nevis,St. Kitts & Nevis,2027-01-29,2027-02-04,1222.0,3,"Cape Air, Air Canada, United, and Winair"
+2026-12-31,the Caribbean,POS,Port of Spain,Trinidad & Tobago,2027-01-14,2027-01-22,677.0,1,Air Canada
+2026-12-31,the Caribbean,FDF,Fort-de-France,Martinique,2027-04-12,2027-04-18,739.0,1,Air Canada
+2026-12-31,the Caribbean,AZS,Samana,Dominican Republic,2027-01-30,2027-02-08,1157.0,1,Porter Airlines and Air Transat
+2026-12-31,the Caribbean,FPO,Freeport,Bahamas,2027-02-27,2027-03-05,1039.0,2,American
+2026-12-31,the Caribbean,STI,Santiago de los Caballeros,Dominican Republic,2027-01-28,2027-02-03,910.0,2,United
+2026-12-31,the Caribbean,PTP,Pointe-à-Pitre,Guadeloupe,2027-01-18,2027-01-24,745.0,2,Air Canada
+2026-12-31,the Caribbean,CAP,Cap-Haitien,Haiti,2027-01-16,2027-01-22,1215.0,2,American
+2026-12-31,Europe,CDG,Paris,France,2027-01-23,2027-01-31,718.0,1,Porter Airlines and Air Transat
+2026-12-31,Europe,KEF,Reykjavík,Iceland,2027-05-17,2027-05-25,802.0,1,WestJet
+2026-12-31,Europe,LHR,London,United Kingdom,2027-01-23,2027-01-30,886.0,1,WestJet
+2026-12-31,Europe,LIS,Lisbon,Portugal,2027-01-18,2027-01-26,759.0,1,Porter Airlines and Air Transat
+2026-12-31,Europe,DUB,Dublin,Ireland,2027-05-03,2027-05-11,877.0,1,WestJet
+2026-12-31,Europe,ATH,Athens,Greece,2027-05-02,2027-05-08,780.0,1,Condor
+2026-12-31,Europe,EDI,Edinburgh,United Kingdom,2027-04-26,2027-05-04,1202.0,1,Icelandair
+2026-12-31,Europe,FCO,Rome,Italy,2027-05-02,2027-05-08,790.0,1,Condor
+2026-12-31,Europe,BCN,Barcelona,Spain,2027-05-15,2027-05-21,950.0,1,Condor
+2026-12-31,Europe,AMS,Amsterdam,Netherlands,2027-01-23,2027-01-31,1149.0,1,British Airways
+2026-12-31,Europe,VCE,Venice,Italy,2027-05-02,2027-05-08,800.0,1,Condor
+2026-12-31,Europe,BER,Berlin,Germany,2027-05-02,2027-05-08,860.0,1,Condor
+2026-12-31,Europe,FLR,Florence,Italy,2027-05-17,2027-05-26,800.0,1,Condor
+2026-12-31,Europe,PRG,Prague,Czechia,2027-05-02,2027-05-08,790.0,1,Condor
+2026-12-31,Europe,MAD,Madrid,Spain,2027-02-22,2027-03-02,945.0,1,Air Canada
+2026-12-31,Europe,VIE,Vienna,Austria,2027-05-02,2027-05-08,810.0,1,Condor
+2026-12-31,Europe,BUD,Budapest,Hungary,2027-05-02,2027-05-08,800.0,1,Condor
+2026-12-31,Europe,MLA,Malta,Malta,2027-01-29,2027-02-04,941.0,2,"KLM, KM Malta Airlines, and WestJet"
+2026-12-31,Europe,JTR,Santorini,Greece,2027-04-25,2027-05-03,1542.0,2,American and British Airways
+2026-12-31,Europe,CPH,Copenhagen,Denmark,2027-02-27,2027-03-06,1027.0,1,Air Canada
+2026-12-31,Europe,MXP,Milan,Italy,2027-05-02,2027-05-08,760.0,1,Condor
+2026-12-31,Europe,DBV,Dubrovnik,Croatia,2027-05-24,2027-05-31,1060.0,1,British Airways
+2026-12-31,Europe,MUC,Munich,Germany,2027-05-02,2027-05-08,900.0,1,Condor
+2026-12-31,Europe,ARN,Stockholm,Sweden,2027-05-09,2027-05-16,1116.0,1,British Airways
+2026-12-31,Europe,OPO,Porto,Portugal,2027-02-21,2027-03-01,955.0,2,American and Iberia
+2026-12-31,Europe,SVQ,Seville,Spain,2027-03-28,2027-04-06,958.0,1,Air France
+2026-12-31,Europe,JMK,Mykonos,Greece,2027-04-12,2027-04-21,1691.0,2,"Aegean, Air Canada, Lufthansa, and United"
+2026-12-31,Europe,ZRH,Zürich,Switzerland,2027-05-02,2027-05-08,790.0,1,Condor
+2026-12-31,Europe,NAP,Naples,Italy,2027-04-01,2027-04-07,939.0,1,Transavia and KLM
+2026-12-31,Europe,MAN,Manchester,United Kingdom,2027-03-08,2027-03-16,1193.0,1,Icelandair
+2026-12-31,Europe,GLA,Glasgow,United Kingdom,2027-01-30,2027-02-07,1231.0,1,Porter Airlines and Air Transat
+2026-12-31,Europe,BOD,Bordeaux,France,2027-02-01,2027-02-09,1035.0,1,Porter Airlines and Air Transat
+2026-12-31,Europe,VLC,València,Spain,2027-05-02,2027-05-10,898.0,1,British Airways
+2026-12-31,Europe,KRK,Kraków,Poland,2027-04-03,2027-04-10,1018.0,1,Air France and KLM
+2026-12-31,Europe,OSL,Oslo,Norway,2027-04-04,2027-04-13,1087.0,1,British Airways
+2026-12-31,Europe,NCE,Nice,France,2027-01-17,2027-01-24,1055.0,1,Air France and KLM
+2026-12-31,Europe,HAM,Hamburg,Germany,2027-05-02,2027-05-10,870.0,1,Condor
+2026-12-31,Europe,SZG,Salzburg,Austria,2027-01-30,2027-02-06,1136.0,1,Transavia and KLM
+2026-12-31,Europe,HEL,Helsinki,Finland,2027-01-23,2027-01-31,1093.0,1,American and Finnair
+2026-12-31,Europe,BHD,Belfast,United Kingdom,2027-05-06,2027-05-13,1370.0,1,British Airways
+2026-12-31,Europe,SVO,Moscow,Russia,2027-05-03,2027-05-10,2139.0,2,Qatar Airways and WestJet
+2026-12-31,Europe,LED,Saint Petersburg,Russia,2027-01-22,2027-01-29,2199.0,1,Turkish Airlines
+2026-12-31,Europe,PFO,Paphos,Cyprus,2027-01-02,2027-01-08,4703.0,3,"Aegean, Air Canada, and Lufthansa"
+2026-12-31,Europe,TOS,Tromsø Municipality,Norway,2027-01-28,2027-02-03,1219.0,1,British Airways
+2026-12-31,Europe,TER,Terceira Island,Portugal,2027-01-21,2027-01-27,1318.0,2,"Azores Airlines, Azores Airlines, and WestJet"
+2026-12-31,Asia,NRT,Tokyo,Japan,2027-01-10,2027-01-19,717.0,0,ZIPAIR Tokyo
+2026-12-31,Asia,DEL,New Delhi,India,2027-02-05,2027-02-11,1419.0,1,China Southern
+2026-12-31,Asia,HKG,Hong Kong,Hong Kong,2027-01-18,2027-01-25,1117.0,0,Air Canada
+2026-12-31,Asia,BKK,Bangkok,Thailand,2027-04-12,2027-04-21,1011.0,1,China Southern
+2026-12-31,Asia,PEK,Beijing,China,2027-04-30,2027-05-09,852.0,1,Korean Air
+2026-12-31,Asia,SIN,Singapore,Singapore,2027-01-21,2027-01-27,1166.0,1,Korean Air
+2026-12-31,Asia,DXB,Dubai,United Arab Emirates,2027-02-01,2027-02-07,1719.0,1,"Air Canada, Alaska, and Emirates"
+2026-12-31,Asia,BOM,Mumbai,India,2027-02-01,2027-02-10,1370.0,2,"Air France, Delta, and KLM"
+2026-12-31,Asia,HAN,Hanoi,Vietnam,2027-04-01,2027-04-08,997.0,1,China Southern
+2026-12-31,Asia,JAI,Jaipur,India,2027-02-01,2027-02-07,2263.0,2,"IndiGo, Air India, and KLM"
+2026-12-31,Asia,SGN,Ho Chi Minh City,Vietnam,2027-04-15,2027-04-21,973.0,1,Air Canada and ANA
+2026-12-31,Asia,ICN,Seoul,South Korea,2027-01-08,2027-01-17,1087.0,0,Trinity Airways
+2026-12-31,Asia,KUL,Federal Territory of Kuala Lumpur,Malaysia,2027-04-04,2027-04-13,1093.0,2,Air Canada and Philippine Airlines
+2026-12-31,Asia,CNX,Chiang Mai,Thailand,2027-04-05,2027-04-13,1193.0,1,Cathay Pacific and Hong Kong Express
+2026-12-31,Asia,GOI,Goa,India,2027-01-30,2027-02-07,1884.0,2,IndiGo and KLM
+2026-12-31,Asia,PVG,Shanghai,China,2027-01-07,2027-01-13,890.0,1,Hainan
+2026-12-31,Asia,KIX,Osaka,Japan,2027-02-19,2027-02-25,1440.0,1,Cathay Pacific
+2026-12-31,Asia,HKT,Phuket,Thailand,2027-04-05,2027-04-11,1193.0,1,Cathay Pacific
+2026-12-31,Asia,BLR,Bengaluru,India,2027-01-25,2027-02-03,1555.0,1,Air France and KLM
+2026-12-31,Asia,AUH,Abu Dhabi,United Arab Emirates,2027-02-01,2027-02-10,1748.0,1,Turkish Airlines
+2026-12-31,Asia,USM,Ko Samui,Thailand,2027-04-26,2027-05-05,1324.0,2,JAL and Bangkok Airways
+2026-12-31,Asia,MAA,Chennai,India,2027-02-01,2027-02-07,1801.0,2,IndiGo and KLM
+2026-12-31,Asia,BAH,Bahrain,Bahrain,2027-02-01,2027-02-08,1756.0,1,Turkish Airlines
+2026-12-31,Asia,CCU,Kolkata,India,2027-04-11,2027-04-19,1973.0,2,China Airlines and THAI
+2026-12-31,Asia,TPE,Taipei City,Taiwan,2027-02-06,2027-02-12,1105.0,1,Korean Air
+2026-12-31,Asia,COK,Kochi,India,2027-01-25,2027-02-02,1958.0,2,IndiGo and KLM
+2026-12-31,Asia,MNL,Manila,Philippines,2027-05-06,2027-05-12,959.0,1,China Southern
+2026-12-31,Asia,KTM,Kathmandu,Nepal,2027-02-06,2027-02-12,1308.0,1,China Southern
+2026-12-31,Asia,AYT,Antalya,Türkiye,2027-05-20,2027-05-26,1341.0,1,British Airways
+2026-12-31,Asia,MFM,Macao,Macao,2027-01-08,2027-01-15,1115.0,1,China Southern
+2026-12-31,Asia,HYD,Hyderabad,India,2027-01-25,2027-02-01,1671.0,2,Delta and KLM
+2026-12-31,Asia,DAD,Da Nang,Vietnam,2027-04-26,2027-05-04,1031.0,1,Korean Air
+2026-12-31,Asia,TBS,Tbilisi,Georgia,2027-05-02,2027-05-09,980.0,1,Condor
+2026-12-31,Asia,TLV,Tel Aviv-Yafo,Israel,2027-05-02,2027-05-08,990.0,1,Condor
+2026-12-31,Asia,CGK,Jakarta,Indonesia,2027-01-21,2027-01-27,1051.0,1,Korean Air
+2026-12-31,Asia,SAI,Krong Siem Reap,Cambodia,2027-04-12,2027-04-18,1811.0,3,"ANA, Bangkok Airways, United, and Vietnam Airlines"
+2026-12-31,Asia,UBN,Ulaanbaatar,Mongolia,2027-02-04,2027-02-10,1649.0,2,"Air China, Hainan, and MIAT"
+2026-12-31,Asia,DPS,Denpasar,Indonesia,2027-02-22,2027-03-02,1159.0,1,Cathay Pacific
+2026-12-31,Asia,HRB,Harbin,China,2027-01-14,2027-01-21,947.0,1,Air Canada and Air China
+2026-12-31,Asia,SUB,Surabaya,Indonesia,2027-04-08,2027-04-14,1159.0,1,Cathay Pacific
+2026-12-31,Oceania,SYD,Sydney,Australia,2027-01-31,2027-02-09,1452.0,2,Delta
+2026-12-31,Oceania,MEL,Melbourne,Australia,2027-01-28,2027-02-03,1540.0,1,Fiji Airways
+2026-12-31,Oceania,AKL,Auckland,New Zealand,2027-05-10,2027-05-19,1806.0,1,Cathay Pacific and Fiji Airways
+2026-12-31,Oceania,BNE,Brisbane,Australia,2027-02-01,2027-02-07,1325.0,1,Delta
+2026-12-31,Oceania,PER,Perth,Australia,2027-02-15,2027-02-22,1905.0,1,Cathay Pacific
+2026-12-31,Oceania,ZQN,Queenstown,New Zealand,2027-03-04,2027-03-10,1838.0,2,Air Canada and Air New Zealand
+2026-12-31,Oceania,ADL,Adelaide,Australia,2027-04-08,2027-04-15,1717.0,2,Fiji Airways and Qantas
+2026-12-31,Oceania,OOL,Gold Coast,Australia,2027-02-20,2027-03-01,1652.0,1,Fiji Airways
+2026-12-31,Oceania,WLG,Wellington,New Zealand,2027-04-24,2027-05-03,1875.0,1,Fiji Airways
+2026-12-31,Oceania,CHC,Christchurch,New Zealand,2027-04-12,2027-04-18,1762.0,2,Air New Zealand
+2026-12-31,Oceania,CNS,Cairns,Australia,2027-01-28,2027-02-04,1711.0,2,Fiji Airways and Qantas
+2026-12-31,Oceania,BOB,Bora Bora,French Polynesia,2027-02-22,2027-03-01,2438.0,2,"American, Air Tahiti Nui, and Air Tahiti"
+2026-12-31,Oceania,CBR,Canberra,Australia,2027-02-04,2027-02-11,1772.0,2,Fiji Airways and Qantas
+2026-12-31,Oceania,PPT,Tahiti,French Polynesia,2027-02-18,2027-02-24,1815.0,1,Air France and Delta
+2026-12-31,Oceania,HBA,Hobart,Australia,2027-02-27,2027-03-06,1947.0,2,Fiji Airways and Virgin Australia
+2026-12-31,United States,KOA,Kailua-Kona,United States,2027-01-21,2027-01-27,396.0,1,Delta
+2026-12-31,Oceania,DUD,Dunedin,New Zealand,2027-02-27,2027-03-06,2055.0,2,Fiji Airways and Air New Zealand
+2026-12-31,Oceania,GUM,Guam,Guam,2027-02-18,2027-02-24,1967.0,2,"Alaska, Delta, and Korean Air"
+2026-12-31,Oceania,MOZ,Mo'orea,French Polynesia,2027-04-04,2027-04-13,2311.0,3,"Air Canada, Air Tahiti Nui, Air Tahiti, and WestJet"
+2026-12-31,United States,ITO,Hilo,United States,2027-02-01,2027-02-10,945.0,2,Alaska
+2026-12-31,Oceania,RAR,Rarotonga,Cook Islands,2027-03-04,2027-03-13,1870.0,3,Alaska
+2026-12-31,Oceania,NAN,Nadi,Fiji,2027-02-25,2027-03-04,1534.0,0,Fiji Airways
+2026-12-31,Oceania,POM,Port Moresby,Papua New Guinea,2027-02-06,2027-02-12,2035.0,2,Air Canada and Philippine Airlines
+2026-12-31,Oceania,APW,Apia,Samoa,2027-01-28,2027-02-03,1750.0,3,Alaska and Fiji Airways
+2026-12-31,Oceania,SPN,Saipan,Northern Mariana Islands,2027-01-28,2027-02-04,1984.0,1,Jeju Air and Air Canada
+2026-12-31,Oceania,ROR,Koror,Palau,2027-02-27,2027-03-06,1891.0,2,Alaska and China Airlines
+2026-12-31,Oceania,RTA,Rotuma,Fiji,2027-01-18,2027-01-27,2192.0,2,Air Canada and Fiji Airways

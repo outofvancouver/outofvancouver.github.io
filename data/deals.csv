@@ -4,3 +4,4 @@ seen_on,region,airport,city,country,departs,returns,price,stops,airline,usual_pr
 2026-12-30,Western Canada,YYC,Calgary,Canada,2027-01-07,2027-01-13,148.0,0,Flair Airlines,,150.0
 2026-12-30,Europe,CDG,Paris,France,2027-01-25,2027-01-31,594.0,1,Icelandair,,650.0
 2026-12-30,Asia,NRT,Tokyo,Japan,2027-01-10,2027-01-19,716.0,0,ZIPAIR Tokyo,,800.0
+2026-12-31,Mexico,PVR,Puerto Vallarta,Mexico,2027-05-29,2027-06-05,371.0,0,Flair Airlines,,400
