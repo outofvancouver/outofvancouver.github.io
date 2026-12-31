@@ -1,6 +1,7 @@
 """Build the homepage from the saved fares and deals."""
 
 import shutil
+from collections import defaultdict
 from datetime import timedelta
 from html import escape
 from pathlib import Path
@@ -36,7 +37,7 @@ def build_page(store, config, today):
         currency=escape(config["currency"]),
         telegram=_telegram_button(config["telegram_channel"]),
         deals=_deals_section(_current_deals(store.deals(), today), config["origin"]),
-        fares=_fares_section(fares, config["origin"]),
+        fares=_fares_section(fares, config),
     )
 
 
@@ -64,19 +65,42 @@ def _deals_section(deals, origin):
     return f'<ul class="fares deals">{"".join(items)}</ul>'
 
 
-def _fares_section(fares, origin):
+def _fares_section(fares, config):
     if not fares:
         return "<p>Prices will appear here after the first daily check.</p>"
-    items = "".join(_fare_item(fare, origin) for fare in fares)
+    regions = "".join(
+        _region_group(name, group, config["origin"])
+        for name, group in _by_region(fares, config["regions"]).items()
+    )
     return f"""<p class="soft">Last checked {format_date(fares[0].seen_on)}.</p>
-<label for="filter">Filter by city, country or airport code</label>
+<label for="filter">Search by city, country, region or airport code</label>
 <input id="filter" type="search" autocomplete="off">
-<ul class="fares" id="all">{items}</ul>
+{regions}
 <p id="none" hidden>No matching destinations in the latest check.</p>"""
 
 
+def _by_region(fares, regions):
+    """Group fares by region, in the order the regions have in the config."""
+    groups = defaultdict(list)
+    for fare in fares:
+        groups[fare.region].append(fare)
+    configured = [region["name"] for region in regions if region["name"] in groups]
+    return {name: groups[name] for name in dict.fromkeys([*configured, *groups])}
+
+
+def _region_group(name, fares, origin):
+    """A collapsible list of fares, which must be sorted cheapest first."""
+    title = name[:1].upper() + name[1:]
+    places = "1 place" if len(fares) == 1 else f"{len(fares)} places"
+    items = "".join(_fare_item(fare, origin) for fare in fares)
+    return f"""
+<details class="region"><summary><strong>{escape(title)}</strong>
+<span class="soft">{places} from {format_price(fares[0].price)}</span></summary>
+<ul class="fares">{items}</ul></details>"""
+
+
 def _fare_item(fare, origin, note=""):
-    search_text = f"{format_place(fare)} {fare.airport}".lower()
+    search_text = f"{format_place(fare)} {fare.airport} {fare.region}".lower()
     note_html = f'<span class="note">{escape(note)}</span>' if note else ""
     return f"""
 <li data-place="{escape(search_text)}"><a href="{escape(google_flights_url(fare, origin))}">

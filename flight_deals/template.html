@@ -46,6 +46,12 @@ p { margin: .75rem 0; max-width: 38rem; }
 .place, .details, .note { grid-column: 2; }
 .details { color: var(--soft); font-size: .93rem; }
 .note { color: var(--accent); font-size: .93rem; }
+.region { border-top: 1px solid var(--line); }
+.region:last-of-type { border-bottom: 1px solid var(--line); }
+.region .fares li:last-child { border-bottom: 0; }
+summary { padding: .9rem 0; font-size: 1.1rem; cursor: pointer; }
+summary:hover strong { text-decoration: underline; }
+summary .soft { margin-left: .5rem; font-size: .93rem; }
 label { display: block; margin-bottom: .35rem; }
 input {
   width: 100%; margin-bottom: 1rem; padding: .7rem .8rem; border: 1px solid var(--soft);
@@ -72,12 +78,18 @@ ${fares}
 const filter = document.getElementById('filter');
 filter?.addEventListener('input', () => {
   const term = filter.value.trim().toLowerCase();
-  let shown = 0;
-  for (const li of document.querySelectorAll('#all li')) {
-    li.hidden = !li.dataset.place.includes(term);
-    if (!li.hidden) shown++;
+  let anyShown = false;
+  for (const region of document.querySelectorAll('.region')) {
+    let regionShown = false;
+    for (const fare of region.querySelectorAll('li')) {
+      fare.hidden = !fare.dataset.place.includes(term);
+      regionShown ||= !fare.hidden;
+    }
+    region.hidden = !regionShown;
+    region.open = regionShown && term !== '';
+    anyShown ||= regionShown;
   }
-  document.getElementById('none').hidden = shown > 0;
+  document.getElementById('none').hidden = anyShown;
 });
 </script>
 </body>

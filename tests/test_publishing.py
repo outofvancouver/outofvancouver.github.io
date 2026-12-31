@@ -26,3 +26,15 @@ def test_page_builds_before_the_first_check(store, config, today):
 def test_telegram_button_needs_a_channel(store, config, today):
     assert "t.me" not in build_page(store, config | {"telegram_channel": ""}, today)
     assert "t.me/example" in build_page(store, config | {"telegram_channel": "example"}, today)
+
+
+def test_fares_are_grouped_in_config_order(store, make_fare, config, today):
+    store.add_prices([
+        make_fare(airport="CDG", region="Europe", price=500.0),
+        make_fare(airport="YYC", region="Western Canada", price=900.0),
+        make_fare(airport="YYZ", region="the rest of Canada", price=700.0),
+    ], today)
+    page = build_page(store, config, today)
+    titles = ["Western Canada", "The rest of Canada", "Europe"]
+    positions = [page.index(f"<strong>{title}</strong>") for title in titles]
+    assert positions == sorted(positions)
