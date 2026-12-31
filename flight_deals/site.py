@@ -33,16 +33,28 @@ def main():
 
 def build_page(store, config, today):
     fares = sorted(store.latest_prices(), key=lambda fare: fare.price)
-    nonstop_places = {fare.place for fare in store.nonstops()}
+    nonstop_airports = _nonstop_airports(fares, store.nonstops())
     template = Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
     return template.substitute(
         title=escape(config["site_title"]),
         currency=escape(config["currency"]),
         telegram=_telegram_button(config["telegram_channel"]),
         deals=_deals_section(
-            _current_deals(store.deals(), today), nonstop_places, config["origin"]),
-        fares=_fares_section(fares, nonstop_places, config),
+            _current_deals(store.deals(), today), nonstop_airports, config["origin"]),
+        fares=_fares_section(fares, nonstop_airports, config),
     )
+
+
+def _nonstop_airports(fares, nonstops):
+    """Listed airports whose city has nonstop flights, even from another airport.
+
+    A city name only counts when the nonstop airport isn't listed itself. That covers
+    London's LHR and LGW without mixing up the Portlands in Oregon and Maine.
+    """
+    listed = {fare.airport for fare in fares}
+    airports = {fare.airport for fare in nonstops}
+    places = {fare.place for fare in nonstops if fare.airport not in listed}
+    return airports | {fare.airport for fare in fares if fare.place in places}
 
 
 def _current_deals(deals, today):
@@ -59,23 +71,23 @@ def _telegram_button(channel):
             "Get deals on Telegram</a></p>")
 
 
-def _deals_section(deals, nonstop_places, origin):
+def _deals_section(deals, nonstop_airports, origin):
     if not deals:
         return "<p>Nothing unusually cheap in the last two weeks.</p>"
     items = [
         _fare_item(
-            deal, nonstop_places, origin,
+            deal, nonstop_airports, origin,
             note=f"{format_reason(deal)}. Found {format_date(deal.seen_on)}.")
         for deal in deals
     ]
     return f'<ul class="fares deals">{"".join(items)}</ul>'
 
 
-def _fares_section(fares, nonstop_places, config):
+def _fares_section(fares, nonstop_airports, config):
     if not fares:
         return "<p>Prices will appear here after the first daily check.</p>"
     regions = "".join(
-        _region_group(name, group, nonstop_places, config["origin"])
+        _region_group(name, group, nonstop_airports, config["origin"])
         for name, group in _by_region(fares, config["regions"]).items()
     )
     return f"""<p class="soft">Last checked {format_date(fares[0].seen_on)}.</p>
@@ -95,18 +107,18 @@ def _by_region(fares, regions):
     return {name: groups[name] for name in dict.fromkeys([*configured, *groups])}
 
 
-def _region_group(name, fares, nonstop_places, origin):
+def _region_group(name, fares, nonstop_airports, origin):
     """A collapsible list of fares, which must be sorted cheapest first."""
     places = "1 place" if len(fares) == 1 else f"{len(fares)} places"
-    items = "".join(_fare_item(fare, nonstop_places, origin) for fare in fares)
+    items = "".join(_fare_item(fare, nonstop_airports, origin) for fare in fares)
     return f"""
 <details class="region"><summary><strong>{escape(format_region_title(name))}</strong>
 <span class="soft count">{places} from {format_price(fares[0].price)}</span></summary>
 <ul class="fares">{items}</ul></details>"""
 
 
-def _fare_item(fare, nonstop_places, origin, note=""):
-    has_nonstop = fare.is_nonstop or fare.place in nonstop_places
+def _fare_item(fare, nonstop_airports, origin, note=""):
+    has_nonstop = fare.is_nonstop or fare.airport in nonstop_airports
     search_text = f"{format_place(fare)} {fare.airport} {fare.region}".lower()
     note_html = f'<span class="note">{escape(note)}</span>' if note else ""
     badge = f'<span class="badge">{_nonstop_label(fare)}</span>' if has_nonstop else ""

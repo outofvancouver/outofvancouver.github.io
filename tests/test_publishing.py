@@ -36,3 +36,13 @@ def test_nonstop_places_are_matched_by_city(store, make_fare, config, today):
     assert "Nonstop available" not in build_page(store, config, today)
     store.replace_nonstops([make_fare(airport="LHR", stops=0)])
     assert "Nonstop available" in build_page(store, config, today)
+
+
+def test_cities_that_share_a_name_are_not_mixed_up(store, make_fare, config, today):
+    portland = {"city": "Portland", "country": "United States", "region": "United States"}
+    store.add_prices([
+        make_fare(airport="PDX", stops=1, **portland),
+        make_fare(airport="PWM", stops=1, **portland),
+    ], today)
+    store.replace_nonstops([make_fare(airport="PDX", stops=0, **portland)])
+    assert build_page(store, config, today).count("Nonstop available") == 1
