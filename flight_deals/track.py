@@ -31,7 +31,7 @@ def main():
 def collect_fares(config, api_key, today):
     """Return the cheapest fare per airport. A failed search doesn't stop the rest."""
     fares = []
-    for region in config["regions"]:
+    for region in searchable_regions(config["regions"]):
         try:
             found = search_region(region, config, api_key, today)
         except RequestError as err:
@@ -39,17 +39,25 @@ def collect_fares(config, api_key, today):
             continue
         print(f"{region['name']}: {len(found)} fares")
         fares += found
-    fares = prefer_country_regions(fares, config["regions"])
+    fares = assign_regions(fares, config["regions"])
     return list(cheapest_by(lambda fare: fare.airport, fares).values())
 
 
-def prefer_country_regions(fares, regions):
-    """Google lists Hawaii under Oceania, but its fares belong with the United States."""
-    names = {region["name"] for region in regions}
-    return [
-        replace(fare, region=fare.country) if fare.country in names else fare
-        for fare in fares
-    ]
+def searchable_regions(regions):
+    return [region for region in regions if "area_id" in region]
+
+
+def assign_regions(fares, regions):
+    """Move each fare to the region that lists its airport or country, if one does."""
+    return [replace(fare, region=_home_region(fare, regions)) for fare in fares]
+
+
+def _home_region(fare, regions):
+    for region in regions:
+        has_airport = fare.airport in region.get("airports", [])
+        if has_airport or fare.country in region.get("countries", []):
+            return region["name"]
+    return fare.region
 
 
 def save_fares(fares, store, config, today):

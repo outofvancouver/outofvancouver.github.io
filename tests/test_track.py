@@ -1,14 +1,16 @@
 from datetime import timedelta
 
+import pytest
+
 from flight_deals import track
 from flight_deals.web import RequestError
 
 
 def test_one_failed_search_does_not_stop_the_rest(monkeypatch, make_fare, config, today):
     def search(region, *_):
-        if region["name"] == "Canada":
+        if region["name"] == "the rest of Canada":
             raise RequestError("HTTP 500")
-        return [make_fare(region=region["name"])]
+        return [make_fare(region=region["name"], country="")]
 
     monkeypatch.setattr(track, "search_region", search)
     [fare] = track.collect_fares(config, "key", today)
@@ -24,11 +26,16 @@ def test_saved_fares_and_deals_can_be_read_back(store, make_fare, config, today)
     assert store.prices_before(today + timedelta(days=1), days=90) == fares
 
 
-def test_hawaii_counts_as_the_united_states(make_fare, config):
-    hilo = make_fare(region="Oceania", country="United States")
-    sydney = make_fare(region="Oceania", country="Australia")
-    fares = track.prefer_country_regions([hilo, sydney], config["regions"])
-    assert [fare.region for fare in fares] == ["United States", "Oceania"]
+@pytest.mark.parametrize("airport, country, region", [
+    ("YYC", "Canada", "Western Canada"),
+    ("YYZ", "Canada", "the rest of Canada"),
+    ("ITO", "United States", "United States"),
+    ("SYD", "Australia", "Oceania"),
+])
+def test_fares_move_to_their_home_region(make_fare, config, airport, country, region):
+    found = make_fare(region="Oceania", airport=airport, country=country)
+    [fare] = track.assign_regions([found], config["regions"])
+    assert fare.region == region
 
 
 def test_two_checks_in_a_day_list_each_airport_once(store, make_fare, today):

@@ -14,26 +14,42 @@ history_days = 90       # how far back to look
 repeat_days = 7         # don't repeat a deal within this many days...
 repeat_discount = 0.10  # ...unless it drops at least this much further
 
-# Each region is one search a day, and SerpApi's free plan has 250 searches a month.
+# Each region with an area_id is one search a day, and SerpApi's free plan has 250 searches a month.
 # These 7 use at most 217, which leaves room for a few manual runs.
 # area_id is the region's "Freebase ID" on Wikidata.
 # Until there is enough history, a fare under max_price is a deal. These limits are
 # starting guesses for round trips in CAD, so change them to suit you.
+# A fare moves to the first region that lists its airport or country, whichever search
+# found it. A region without an area_id isn't searched; it only collects those fares.
 
 [[regions]]
-name = "Canada"
-area_id = "/m/0d060g"
+name = "Western Canada"
 max_price = 120
+airports = [
+  "YYJ", "YLW", "ZNA", "YCD", "YXC", "YXS", "YXJ", "YBL", "YYF", "YKA", "YPR", "YTP",
+  "YAZ", "YZT", "YXT", "YYD", "YCG", "YQQ", "YDQ", "YWL", "YQZ", "YZP",  # BC
+  "YEG", "YYC", "YMM", "YQU", "YQL", "YXH",                              # Alberta
+  "YXE", "YQR", "YPA",                                                   # Saskatchewan
+  "YWG", "YBR", "YTH", "YYQ",                                            # Manitoba
+]
+
+[[regions]]
+name = "the rest of Canada"
+area_id = "/m/0d060g"
+max_price = 220
+countries = ["Canada"]
 
 [[regions]]
 name = "United States"
 area_id = "/m/09c7w0"
 max_price = 200
+countries = ["United States"]   # Google also lists Hawaii under Oceania
 
 [[regions]]
 name = "Mexico"
 area_id = "/m/0b90_r"
 max_price = 400
+countries = ["Mexico"]
 
 [[regions]]
 name = "the Caribbean"
