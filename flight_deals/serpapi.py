@@ -12,29 +12,26 @@ ROUND_TRIP = 1
 FLIGHTS_ONLY = 1
 
 
-def months_to_search(today, count):
-    """Any month first, then each upcoming month, up to count searches."""
-    upcoming = [(today.month - 1 + offset) % 12 + 1 for offset in range(1, count)]
-    return [ANY_MONTH, *upcoming]
-
-
-def search_fares(month, config, api_key, today):
+def search_region(region, config, api_key, today):
+    """Return the cheapest upcoming fare to each destination in a region."""
     params = {
         "engine": "google_travel_explore",
         "departure_id": config["origin"],
+        "arrival_area_id": region["area_id"],
         "currency": config["currency"],
         "gl": "ca",
         "hl": "en",
         "type": ROUND_TRIP,
         "travel_mode": FLIGHTS_ONLY,
-        "month": month,
+        "month": ANY_MONTH,
         "travel_duration": config["travel_duration"],
         "stops": config["stops"],
         "api_key": api_key,
     }
     response = request_json(f"{SEARCH_URL}?{urlencode(params)}")
     _raise_for_error(response)
-    fares = (parse_fare(result, today) for result in response.get("destinations", []))
+    results = response.get("destinations", [])
+    fares = (parse_fare(result, region["name"], today) for result in results)
     return [fare for fare in fares if fare]
 
 
@@ -45,12 +42,13 @@ def _raise_for_error(response):
         raise RequestError(error)
 
 
-def parse_fare(result, today):
+def parse_fare(result, region_name, today):
     """Return a Fare, or None if the result lacks an airport, date or price."""
     try:
         airport = result["destination_airport"]["code"]
         return Fare(
             seen_on=today,
+            region=region_name,
             airport=airport,
             city=result.get("name", airport),
             country=result.get("country", ""),

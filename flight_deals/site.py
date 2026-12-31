@@ -6,7 +6,6 @@ from html import escape
 from pathlib import Path
 from string import Template
 
-from flight_deals.fares import cheapest_by
 from flight_deals.formatting import (
     format_date,
     format_place,
@@ -30,14 +29,14 @@ def main():
 
 
 def build_page(store, config, today):
-    fares = cheapest_by(lambda fare: fare.airport, store.latest_prices()).values()
+    fares = sorted(store.latest_prices(), key=lambda fare: fare.price)
     template = Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
     return template.substitute(
         title=escape(config["site_title"]),
         currency=escape(config["currency"]),
         telegram=_telegram_button(config["telegram_channel"]),
         deals=_deals_section(_current_deals(store.deals(), today), config["origin"]),
-        fares=_fares_section(sorted(fares, key=lambda fare: fare.price), config["origin"]),
+        fares=_fares_section(fares, config["origin"]),
     )
 
 

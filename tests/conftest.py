@@ -9,7 +9,7 @@ from flight_deals.storage import FareStore
 
 TODAY = date(2026, 12, 30)
 LONDON = Fare(
-    seen_on=TODAY, airport="LGW", city="London", country="United Kingdom",
+    seen_on=TODAY, region="Europe", airport="LGW", city="London", country="United Kingdom",
     departs=date(2027, 3, 3), returns=date(2027, 3, 10),
     price=900.0, stops=0, airline="Example Air",
 )

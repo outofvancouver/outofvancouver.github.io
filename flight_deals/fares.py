@@ -7,6 +7,7 @@ from datetime import date
 @dataclass(frozen=True, kw_only=True)
 class Fare:
     seen_on: date
+    region: str
     airport: str
     city: str
     country: str
@@ -15,11 +16,6 @@ class Fare:
     price: float
     stops: int | None
     airline: str
-
-    @property
-    def market(self):
-        """Fares are only comparable for the same destination and travel month."""
-        return self.airport, self.departs.year, self.departs.month
 
 
 @dataclass(frozen=True, kw_only=True)

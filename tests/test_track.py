@@ -5,14 +5,14 @@ from flight_deals.web import RequestError
 
 
 def test_one_failed_search_does_not_stop_the_rest(monkeypatch, make_fare, config, today):
-    def search(month, *_):
-        if month == 0:
+    def search(region, *_):
+        if region["name"] == "Canada":
             raise RequestError("HTTP 500")
-        return [make_fare(price=900.0 - month)]
+        return [make_fare(region=region["name"])]
 
-    monkeypatch.setattr(track, "search_fares", search)
+    monkeypatch.setattr(track, "search_region", search)
     [fare] = track.collect_fares(config, "key", today)
-    assert fare.price == 895.0
+    assert fare.region == "United States"
 
 
 def test_saved_fares_and_deals_can_be_read_back(store, make_fare, config, today):

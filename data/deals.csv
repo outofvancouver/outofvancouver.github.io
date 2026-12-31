@@ -1,9 +1,4 @@
-seen_on,airport,city,country,departs,returns,price,stops,airline,reason
-2026-12-30,YEG,Edmonton,Canada,2027-02-01,2027-02-07,135.0,0,Flair Airlines,Under our $150 limit for this region
-2026-12-30,YEG,Edmonton,Canada,2027-03-05,2027-03-13,135.0,0,Flair Airlines,Under our $150 limit for this region
-2026-12-30,YYJ,Victoria,Canada,2027-02-05,2027-02-12,147.0,0,Air North,Under our $150 limit for this region
-2026-12-30,YYJ,Victoria,Canada,2027-04-01,2027-04-08,147.0,0,Air North,Under our $150 limit for this region
-2026-12-30,YYJ,Victoria,Canada,2027-05-02,2027-05-09,147.0,0,Air North,Under our $150 limit for this region
-2026-12-30,YYC,Calgary,Canada,2027-01-07,2027-01-13,148.0,0,Flair Airlines,Under our $150 limit for this region
-2026-12-30,YYC,Calgary,Canada,2027-02-01,2027-02-07,148.0,0,Flair Airlines,Under our $150 limit for this region
-2026-12-30,YYC,Calgary,Canada,2027-03-01,2027-03-08,148.0,0,Flair Airlines,Under our $150 limit for this region
+seen_on,region,airport,city,country,departs,returns,price,stops,airline,reason
+2026-12-30,Canada,YEG,Edmonton,Canada,2027-02-01,2027-02-07,135.0,0,Flair Airlines,Under our $150 limit for this region
+2026-12-30,Canada,YYJ,Victoria,Canada,2027-02-05,2027-02-12,147.0,0,Air North,Under our $150 limit for this region
+2026-12-30,Canada,YYC,Calgary,Canada,2027-01-07,2027-01-13,148.0,0,Flair Airlines,Under our $150 limit for this region

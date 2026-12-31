@@ -20,16 +20,16 @@ The site is at <https://outofvancouver.github.io> and updates every morning.
 
 ## How it decides
 
-- Each run makes 6 searches: one for any time in the next 6 months, and one for each of the next 5 months.
-- Each fare is compared with the median for the same destination and travel month. A fare at least 30% below it is a deal.
-- Until a destination and month has 14 days of history, the price limits in `config.toml` are used instead.
+- Each run searches 7 regions for the cheapest fare to each destination in the next 6 months.
+- Each fare is compared with the usual (median) price for the same destination. A fare at least 30% below it is a deal.
+- Until a destination has 14 days of history, the price limits in `config.toml` are used instead.
 - The same deal isn't published again for 7 days unless it drops at least another 10%.
 
 Change any of this in `config.toml`. Prices and deals are saved in `data/`.
 
 ## Limits
 
-- It sees only the destinations that Google's Explore page returns, not every possible route.
+- It sees only the destinations that Google's Explore page returns, not every possible route. South America, Africa and Central America aren't searched, to stay within the free plan.
 - It tracks one trip length at a time, one week by default. If you change the trip length, airport, stops or currency, delete `data/`, because old prices won't be comparable.
 - SerpApi reads Google's pages, so results can change or stop without warning.
 - Fares may not include bags and can change before anyone books.

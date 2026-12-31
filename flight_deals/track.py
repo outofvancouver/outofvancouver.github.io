@@ -5,7 +5,7 @@ import sys
 
 from flight_deals.deals import find_deals, without_repeats
 from flight_deals.fares import cheapest_by
-from flight_deals.serpapi import months_to_search, search_fares
+from flight_deals.serpapi import search_region
 from flight_deals.settings import DATA_DIR, load_config, local_today
 from flight_deals.storage import FareStore
 from flight_deals.telegram import post_deals
@@ -28,14 +28,17 @@ def main():
 
 
 def collect_fares(config, api_key, today):
-    """Return the cheapest fare per market. A failed search doesn't stop the rest."""
+    """Return the cheapest fare per airport. A failed search doesn't stop the rest."""
     fares = []
-    for month in months_to_search(today, config["searches_per_run"]):
+    for region in config["regions"]:
         try:
-            fares += search_fares(month, config, api_key, today)
+            found = search_region(region, config, api_key, today)
         except RequestError as err:
-            print(f"Search for month {month} failed: {err}", file=sys.stderr)
-    return list(cheapest_by(lambda fare: fare.market, fares).values())
+            print(f"{region['name']}: search failed: {err}", file=sys.stderr)
+            continue
+        print(f"{region['name']}: {len(found)} fares")
+        fares += found
+    return list(cheapest_by(lambda fare: fare.airport, fares).values())
 
 
 def save_fares(fares, store, config, today):
