@@ -1,48 +1,74 @@
-"""Post deals to a public Telegram channel."""
+"""Post deals and a weekly roundup to a public Telegram channel."""
 
+from html import escape
 from urllib.parse import urlencode
 
+from flight_deals.fares import cheapest_by
 from flight_deals.formatting import (
-    format_place,
     format_price,
-    format_trip,
+    format_reason,
+    format_region_title,
+    format_short_trip,
     google_flights_url,
 )
 from flight_deals.web import request_json
 
-MAX_MESSAGE_LENGTH = 4000  # Telegram allows 4,096
+MAX_DEALS_PER_POST = 10
 
 
-def post_deals(deals, config, bot_token):
-    for message in build_messages(deals, config):
-        _send(message, config["telegram_channel"], bot_token)
-
-
-def build_messages(deals, config):
-    """Fit as many deals as possible into each message."""
-    messages = []
-    for deal in deals:
-        text = _describe(deal, config)
-        if messages and len(messages[-1]) + len(text) + 2 <= MAX_MESSAGE_LENGTH:
-            messages[-1] += "\n\n" + text
-        else:
-            messages.append(text)
-    return messages
-
-
-def _describe(deal, config):
-    return "\n".join([
-        f"{format_place(deal)}: {format_price(deal.price)} {config['currency']} round trip",
-        deal.reason,
-        format_trip(deal),
-        google_flights_url(deal, config["origin"]),
+def deals_message(deals, config):
+    """Describe the best deals. Expects them best first."""
+    count = "1 new deal" if len(deals) == 1 else f"{len(deals)} new deals"
+    shown = deals[:MAX_DEALS_PER_POST]
+    hidden_count = len(deals) - len(shown)
+    site_label = f"See {hidden_count} more on the site" if hidden_count else "All destinations"
+    return "\n\n".join([
+        f"✈️ <b>{count} from Vancouver</b>",
+        *(_describe_deal(deal, config["origin"]) for deal in shown),
+        f"Round trip in {config['currency']}. Prices change fast, and bags may cost extra.\n"
+        + _link(config["site_url"], site_label),
     ])
 
 
-def _send(text, channel, bot_token):
+def roundup_message(fares, config):
+    """List the cheapest fare in each region, in the config's order."""
+    cheapest = cheapest_by(lambda fare: fare.region, fares)
+    names = [region["name"] for region in config["regions"] if region["name"] in cheapest]
+    lines = [_describe_region(cheapest[name], config["origin"]) for name in names]
+    return "\n\n".join([
+        "🗓️ <b>This week's cheapest from Vancouver</b>",
+        "\n".join(lines),
+        f"Round trip in {config['currency']}. "
+        + _link(config["site_url"], "See all destinations"),
+    ])
+
+
+def send_message(text, channel, bot_token):
     data = urlencode({
         "chat_id": f"@{channel}",
         "text": text,
+        "parse_mode": "HTML",
         "link_preview_options": '{"is_disabled": true}',
     }).encode()
     request_json(f"https://api.telegram.org/bot{bot_token}/sendMessage", data)
+
+
+def _describe_deal(deal, origin):
+    lines = [
+        f"<b>{escape(deal.city)}, {format_price(deal.price)}</b>",
+        escape(format_short_trip(deal)),
+    ]
+    if deal.usual_price:
+        lines.append(format_reason(deal))
+    lines.append(_link(google_flights_url(deal, origin), "See flights"))
+    return "\n".join(lines)
+
+
+def _describe_region(fare, origin):
+    title = escape(format_region_title(fare.region))
+    city = _link(google_flights_url(fare, origin), fare.city)
+    return f"<b>{title}:</b> {city}, {format_price(fare.price)}"
+
+
+def _link(url, label):
+    return f'<a href="{escape(url)}">{escape(label)}</a>'

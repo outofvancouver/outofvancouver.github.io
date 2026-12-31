@@ -19,6 +19,22 @@ def format_trip(fare):
     return _join(" · ", _format_dates(fare), fare.airline, _format_stops(fare.stops))
 
 
+def format_short_trip(fare):
+    return _join(
+        " · ", _format_short_dates(fare), fare.airline, _format_stops(fare.stops))
+
+
+def format_reason(deal):
+    if deal.usual_price:
+        discount = 1 - deal.price / deal.usual_price
+        return f"{discount:.0%} below the usual {format_price(deal.usual_price)}"
+    return f"Under our {format_price(deal.price_limit)} limit for {deal.region}"
+
+
+def format_region_title(name):
+    return name[:1].upper() + name[1:]
+
+
 def google_flights_url(fare, origin):
     query = f"Flights from {origin} to {fare.airport} on {fare.departs}"
     if fare.returns:
@@ -30,6 +46,18 @@ def _format_dates(fare):
     if fare.returns:
         return f"{format_date(fare.departs)} to {format_date(fare.returns)}"
     return f"Leaves {format_date(fare.departs)}"
+
+
+def _format_short_dates(fare):
+    """Leave out whatever the two dates share: "Jan 25 – 31" or "Jan 29 – Feb 4"."""
+    start, end = fare.departs, fare.returns
+    if not end:
+        return f"Leaves {start:%b} {start.day}"
+    if start.year != end.year:
+        return f"{format_date(start)} – {format_date(end)}"
+    if start.month != end.month:
+        return f"{start:%b} {start.day} – {end:%b} {end.day}"
+    return f"{start:%b} {start.day} – {end.day}"
 
 
 def _format_stops(stops):

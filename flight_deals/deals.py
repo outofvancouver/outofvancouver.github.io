@@ -9,15 +9,16 @@ from flight_deals.fares import Deal, cheapest_by
 
 
 def find_deals(fares, history, config):
-    """Return deals, cheapest first."""
+    """Return deals, best first."""
     usual_prices = _usual_prices(history, config["min_history_days"])
     limits = {region["name"]: region["max_price"] for region in config["regions"]}
     deals = []
     for fare in fares:
-        reason = _deal_reason(fare, usual_prices.get(fare.airport), limits, config)
-        if reason:
-            deals.append(Deal(**asdict(fare), reason=reason))
-    return sorted(deals, key=lambda deal: deal.price)
+        usual_price = usual_prices.get(fare.airport)
+        limit = limits.get(fare.region)
+        if _is_deal(fare.price, usual_price, limit, config["min_discount"]):
+            deals.append(Deal(**asdict(fare), usual_price=usual_price, price_limit=limit))
+    return sorted(deals, key=lambda deal: deal.price_ratio)
 
 
 def without_repeats(deals, published, today, config):
@@ -46,18 +47,8 @@ def _usual_prices(history, min_days):
     }
 
 
-def _deal_reason(fare, usual_price, limits, config):
-    """Explain why a fare is a deal, or return None if it isn't."""
-    if usual_price is None:
-        return _under_limit_reason(fare, limits)
-    discount = 1 - fare.price / usual_price
-    if discount < config["min_discount"]:
-        return None
-    return f"{discount:.0%} below the usual ${usual_price:,.0f}"
-
-
-def _under_limit_reason(fare, limits):
-    limit = limits.get(fare.region)
-    if limit is None or fare.price > limit:
-        return None
-    return f"Under our ${limit:,.0f} limit for {fare.region}"
+def _is_deal(price, usual_price, limit, min_discount):
+    """Judge by the usual price if it's known, and by the region's limit if not."""
+    if usual_price is not None:
+        return price <= usual_price * (1 - min_discount)
+    return limit is not None and price <= limit

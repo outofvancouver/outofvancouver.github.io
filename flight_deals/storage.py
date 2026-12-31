@@ -21,6 +21,9 @@ class FareStore:
     def deals(self):
         return _read(self._deals_path, Deal)
 
+    def has_prices_from(self, day):
+        return any(fare.seen_on == day for fare in self.latest_prices())
+
     def prices_before(self, today, days):
         """Prices seen in the given number of days before today."""
         first_day = today - timedelta(days=days)
@@ -61,11 +64,19 @@ def _read(path, record_type):
 
 
 def _from_row(row, record_type):
-    return record_type(**{
+    values = {
         **row,
         "seen_on": date.fromisoformat(row["seen_on"]),
         "departs": date.fromisoformat(row["departs"]),
         "returns": date.fromisoformat(row["returns"]) if row["returns"] else None,
         "price": float(row["price"]),
         "stops": int(row["stops"]) if row["stops"] else None,
-    })
+    }
+    if record_type is Deal:
+        values["usual_price"] = _optional_float(row["usual_price"])
+        values["price_limit"] = _optional_float(row["price_limit"])
+    return record_type(**values)
+
+
+def _optional_float(text):
+    return float(text) if text else None

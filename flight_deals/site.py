@@ -11,6 +11,8 @@ from flight_deals.formatting import (
     format_date,
     format_place,
     format_price,
+    format_reason,
+    format_region_title,
     format_trip,
     google_flights_url,
 )
@@ -59,7 +61,7 @@ def _deals_section(deals, origin):
     if not deals:
         return "<p>Nothing unusually cheap in the last two weeks.</p>"
     items = [
-        _fare_item(deal, origin, note=f"{deal.reason}. Found {format_date(deal.seen_on)}.")
+        _fare_item(deal, origin, note=f"{format_reason(deal)}. Found {format_date(deal.seen_on)}.")
         for deal in deals
     ]
     return f'<ul class="fares deals">{"".join(items)}</ul>'
@@ -90,11 +92,10 @@ def _by_region(fares, regions):
 
 def _region_group(name, fares, origin):
     """A collapsible list of fares, which must be sorted cheapest first."""
-    title = name[:1].upper() + name[1:]
     places = "1 place" if len(fares) == 1 else f"{len(fares)} places"
     items = "".join(_fare_item(fare, origin) for fare in fares)
     return f"""
-<details class="region"><summary><strong>{escape(title)}</strong>
+<details class="region"><summary><strong>{escape(format_region_title(name))}</strong>
 <span class="soft">{places} from {format_price(fares[0].price)}</span></summary>
 <ul class="fares">{items}</ul></details>"""
 

@@ -25,6 +25,8 @@ The site is at <https://outofvancouver.github.io> and updates every morning.
 - Until a destination has 14 days of history, the price limits in `config.toml` are used instead.
 - The same deal isn't published again for 7 days unless it drops at least another 10%.
 
+On Telegram, days without new deals get no post. Each Sunday it also posts the cheapest fare in each region.
+
 Change any of this in `config.toml`. Prices and deals are saved in `data/`.
 
 ## Limits

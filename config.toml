@@ -1,6 +1,8 @@
 site_title = "Out of Vancouver"
+site_url = "https://outofvancouver.github.io"
 timezone = "America/Vancouver"
 telegram_channel = "outofvancouver"   # without the @; leave empty to turn Telegram off
+roundup_day = "Sunday"     # when to post the cheapest fare in each region
 
 origin = "YVR"          # add more airports with commas, e.g. "YVR,YXX"
 currency = "CAD"

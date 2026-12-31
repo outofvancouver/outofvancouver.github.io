@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import date, timedelta
 
 import pytest
 
@@ -42,3 +42,30 @@ def test_two_checks_in_a_day_list_each_airport_once(store, make_fare, today):
     store.add_prices([make_fare(price=700.0)], today)
     store.add_prices([make_fare(price=650.0)], today)
     assert store.latest_prices() == [make_fare(price=650.0)]
+
+
+@pytest.fixture
+def sent_messages(monkeypatch, store, make_fare, config):
+    """Run main() without the network, and return a function giving what it posted."""
+    def run_on(day):
+        sent = []
+        monkeypatch.setenv("SERPAPI_KEY", "key")
+        monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "token")
+        monkeypatch.setattr(track, "FareStore", lambda _: store)
+        monkeypatch.setattr(track, "local_today", lambda _: day)
+        monkeypatch.setattr(track, "search_region", lambda *_: [make_fare(seen_on=day)])
+        monkeypatch.setattr(track, "send_message", lambda text, *_: sent.append(text))
+        track.main()
+        return sent
+    return run_on
+
+
+def test_quiet_days_post_nothing(sent_messages, today):
+    assert sent_messages(today) == []
+
+
+def test_roundup_posts_once_on_sunday(sent_messages):
+    sunday = date(2027, 1, 3)
+    [message] = sent_messages(sunday)
+    assert "This week's cheapest" in message
+    assert sent_messages(sunday) == []

@@ -1,6 +1,6 @@
-seen_on,region,airport,city,country,departs,returns,price,stops,airline,reason
-2026-12-30,Western Canada,YEG,Edmonton,Canada,2027-02-01,2027-02-07,135.0,0,Flair Airlines,Under our $150 limit for this region
-2026-12-30,Western Canada,YYJ,Victoria,Canada,2027-02-05,2027-02-12,147.0,0,Air North,Under our $150 limit for this region
-2026-12-30,Western Canada,YYC,Calgary,Canada,2027-01-07,2027-01-13,148.0,0,Flair Airlines,Under our $150 limit for this region
-2026-12-30,Europe,CDG,Paris,France,2027-01-25,2027-01-31,594.0,1,Icelandair,Under our $650 limit for Europe
-2026-12-30,Asia,NRT,Tokyo,Japan,2027-01-10,2027-01-19,716.0,0,ZIPAIR Tokyo,Under our $800 limit for Asia
+seen_on,region,airport,city,country,departs,returns,price,stops,airline,usual_price,price_limit
+2026-12-30,Western Canada,YEG,Edmonton,Canada,2027-02-01,2027-02-07,135.0,0,Flair Airlines,,150.0
+2026-12-30,Western Canada,YYJ,Victoria,Canada,2027-02-05,2027-02-12,147.0,0,Air North,,150.0
+2026-12-30,Western Canada,YYC,Calgary,Canada,2027-01-07,2027-01-13,148.0,0,Flair Airlines,,150.0
+2026-12-30,Europe,CDG,Paris,France,2027-01-25,2027-01-31,594.0,1,Icelandair,,650.0
+2026-12-30,Asia,NRT,Tokyo,Japan,2027-01-10,2027-01-19,716.0,0,ZIPAIR Tokyo,,800.0

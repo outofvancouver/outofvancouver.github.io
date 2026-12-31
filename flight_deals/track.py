@@ -9,7 +9,7 @@ from flight_deals.fares import cheapest_by
 from flight_deals.serpapi import search_region
 from flight_deals.settings import DATA_DIR, load_config, local_today
 from flight_deals.storage import FareStore
-from flight_deals.telegram import post_deals
+from flight_deals.telegram import deals_message, roundup_message, send_message
 from flight_deals.web import RequestError
 
 
@@ -23,9 +23,15 @@ def main():
     fares = collect_fares(config, api_key, today)
     if not fares:
         sys.exit("No fares found, so nothing was saved.")
-    deals = save_fares(fares, FareStore(DATA_DIR), config, today)
+    store = FareStore(DATA_DIR)
+    is_first_check_today = not store.has_prices_from(today)
+    deals = save_fares(fares, store, config, today)
     print(f"Saved {len(fares)} fares and {len(deals)} new deals")
-    announce(deals, config, os.environ.get("TELEGRAM_BOT_TOKEN"))
+
+    messages = [deals_message(deals, config)] if deals else []
+    if is_first_check_today and is_roundup_day(today, config):
+        messages.append(roundup_message(fares, config))
+    announce(messages, config["telegram_channel"], os.environ.get("TELEGRAM_BOT_TOKEN"))
 
 
 def collect_fares(config, api_key, today):
@@ -70,11 +76,16 @@ def save_fares(fares, store, config, today):
     return deals
 
 
-def announce(deals, config, bot_token):
-    if not deals or not config["telegram_channel"] or not bot_token:
+def is_roundup_day(today, config):
+    return f"{today:%A}" == config["roundup_day"]
+
+
+def announce(messages, channel, bot_token):
+    if not channel or not bot_token:
         return
     try:
-        post_deals(deals, config, bot_token)
+        for message in messages:
+            send_message(message, channel, bot_token)
     except RequestError as err:
         sys.exit(f"Telegram post failed: {err}")
 

@@ -20,7 +20,13 @@ class Fare:
 
 @dataclass(frozen=True, kw_only=True)
 class Deal(Fare):
-    reason: str
+    usual_price: float | None  # None until there is enough price history
+    price_limit: float | None  # the region's limit, used until then
+
+    @property
+    def price_ratio(self):
+        """Price relative to what it's judged against. Lower is a better deal."""
+        return self.price / (self.usual_price or self.price_limit)
 
 
 def cheapest_by(key, fares):

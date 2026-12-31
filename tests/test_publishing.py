@@ -1,14 +1,5 @@
-from flight_deals import telegram
-from flight_deals.deals import find_deals
 from flight_deals.site import build_page
 from flight_deals.track import save_fares
-
-
-def test_telegram_messages_fit_the_limit(make_fare, config):
-    deals = find_deals([make_fare(price=600.0)] * 60, [], config)
-    messages = telegram.build_messages(deals, config)
-    assert sum(message.count("London") for message in messages) == 60
-    assert all(len(message) <= telegram.MAX_MESSAGE_LENGTH for message in messages)
 
 
 def test_page_shows_deals_and_escapes_names(store, make_fare, config, today):
