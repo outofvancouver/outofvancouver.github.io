@@ -2,7 +2,12 @@ name: Track fares and publish site
 
 on:
   schedule:
-    - cron: "17 14 * * *"   # 14:17 UTC daily (early morning in Vancouver)
+    # GitHub can start scheduled runs hours late or skip them, so try several times
+    # a day, from early morning in Vancouver. Only the first one checks fares.
+    - cron: "17 14 * * *"
+    - cron: "37 16 * * *"
+    - cron: "57 18 * * *"
+    - cron: "17 21 * * *"
     - cron: "47 15 1,15 * *"  # twice a month: which places have nonstop flights
   push:
     branches: [main]        # rebuilds the site only; uses no searches
@@ -45,7 +50,7 @@ jobs:
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: python -m flight_deals.track
+        run: python -m flight_deals.track ${{ github.event_name == 'schedule' && '--once-a-day' || '' }}
 
       - name: Check nonstop flights
         if: ${{ env.TASK == 'nonstop' }}

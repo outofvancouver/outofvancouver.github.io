@@ -69,3 +69,10 @@ def test_roundup_posts_once_on_sunday(sent_messages):
     [message] = sent_messages(sunday)
     assert "This week's cheapest" in message
     assert sent_messages(sunday) == []
+
+
+def test_backup_runs_do_not_search_again(sent_messages, monkeypatch, today):
+    sent_messages(today)
+    monkeypatch.setattr(track, "collect_fares", lambda *_: pytest.fail("searched again"))
+    monkeypatch.setattr(track.sys, "argv", ["track", "--once-a-day"])
+    sent_messages(today)

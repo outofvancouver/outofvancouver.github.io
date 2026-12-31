@@ -1,4 +1,7 @@
-"""Check today's fares, then save them and any new deals."""
+"""Check today's fares, then save them and any new deals.
+
+With --once-a-day, do nothing if today's fares are already saved.
+"""
 
 import os
 import sys
@@ -19,12 +22,15 @@ def main():
         sys.exit("Set SERPAPI_KEY first. See README.md.")
     config = load_config()
     today = local_today(config)
+    store = FareStore(DATA_DIR)
+    is_first_check_today = not store.has_prices_from(today)
+    if "--once-a-day" in sys.argv and not is_first_check_today:
+        print("Today's fares are already saved.")
+        return
 
     fares = collect_fares(config, api_key, today)
     if not fares:
         sys.exit("No fares found, so nothing was saved.")
-    store = FareStore(DATA_DIR)
-    is_first_check_today = not store.has_prices_from(today)
     deals = save_fares(fares, store, config, today)
     print(f"Saved {len(fares)} fares and {len(deals)} new deals")
 
