@@ -4,6 +4,7 @@ from html import escape
 from urllib.parse import urlencode
 
 from flight_deals.fares import cheapest_by
+from flight_deals.flags import flag
 from flight_deals.formatting import (
     format_price,
     format_reason,
@@ -55,7 +56,7 @@ def send_message(text, channel, bot_token):
 
 def _describe_deal(deal, origin):
     lines = [
-        f"<b>{escape(deal.city)}, {format_price(deal.price)}</b>",
+        f"{flag(deal.country)} <b>{escape(deal.city)}, {format_price(deal.price)}</b>".strip(),
         escape(format_short_trip(deal)),
     ]
     if deal.usual_price:
@@ -67,7 +68,8 @@ def _describe_deal(deal, origin):
 def _describe_region(fare, origin):
     title = escape(format_region_title(fare.region))
     city = _link(google_flights_url(fare, origin), fare.city)
-    return f"<b>{title}:</b> {city}, {format_price(fare.price)}"
+    place = f"{flag(fare.country)} {city}".strip()
+    return f"<b>{title}:</b> {place}, {format_price(fare.price)}"
 
 
 def _link(url, label):

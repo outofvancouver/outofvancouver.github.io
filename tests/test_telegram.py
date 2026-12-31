@@ -3,6 +3,7 @@ from datetime import date
 import pytest
 
 from flight_deals.deals import find_deals
+from flight_deals.flags import flag
 from flight_deals.formatting import format_short_trip
 from flight_deals.telegram import MAX_DEALS_PER_POST, deals_message, roundup_message
 
@@ -46,3 +47,8 @@ def test_roundup_lists_the_cheapest_fare_per_region(make_fare, config):
 def test_short_dates(make_fare, departs, returns, dates):
     trip = format_short_trip(make_fare(departs=departs, returns=returns))
     assert trip == f"{dates} · Example Air · nonstop"
+
+
+@pytest.mark.parametrize("country, expected", [("France", "🇫🇷"), ("Atlantis", "")])
+def test_flags(country, expected):
+    assert flag(country) == expected

@@ -22,7 +22,7 @@ The site is at <https://outofvancouver.github.io> and updates every morning.
 
 - Each run searches 7 regions for the cheapest fare to each destination in the next 6 months.
 - Each fare is compared with the usual (median) price for the same destination. A fare at least 30% below it is a deal.
-- Until a destination has 14 days of history, the price limits in `config.toml` are used instead.
+- Until a destination has 7 days of history, the price limits in `config.toml` are used instead.
 - The same deal isn't published again for 7 days unless it drops at least another 10%.
 
 On Telegram, days without new deals get no post. Each Sunday it also posts the cheapest fare in each region.
@@ -46,7 +46,7 @@ Change any of this in `config.toml`. Prices and deals are saved in `data/`.
 | `storage.py` | Reads and writes `data/` |
 | `telegram.py` | Posts deals to Telegram |
 | `site.py`, `template.html`, `assets/` | Build the homepage and its icons |
-| `fares.py`, `formatting.py`, `web.py`, `settings.py` | Shared pieces |
+| `fares.py`, `formatting.py`, `flags.py`, `web.py`, `settings.py` | Shared pieces |
 
 ## Run it yourself
 
