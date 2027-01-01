@@ -1,7 +1,4 @@
-"""Check today's fares, then save them and any new deals.
-
-With --once-a-day, do nothing if today's fares are already saved.
-"""
+"""Check today's fares, then save them and any new deals."""
 
 import os
 import sys
@@ -24,9 +21,6 @@ def main():
     today = local_today(config)
     store = FareStore(DATA_DIR)
     is_first_check_today = not store.has_prices_from(today)
-    if "--once-a-day" in sys.argv and not is_first_check_today:
-        print("Today's fares are already saved.")
-        return
 
     fares = collect_fares(config, api_key, today)
     if not fares:

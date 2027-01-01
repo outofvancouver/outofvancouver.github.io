@@ -2,13 +2,9 @@ name: Track fares and publish site
 
 on:
   schedule:
-    # GitHub can start scheduled runs hours late or skip them, so try several times
-    # a day, from early morning in Vancouver. Only the first one checks fares.
-    - cron: "17 14 * * *"
-    - cron: "37 16 * * *"
-    - cron: "57 18 * * *"
-    - cron: "17 21 * * *"
-    - cron: "47 15 1,15 * *"  # twice a month: which places have nonstop flights
+    # Starts are often about 7 hours late, so these begin at midnight in Vancouver.
+    # schedule.py decides what is due and makes sure nothing runs too early or twice.
+    - cron: "17 7-21/2 * * *"
   push:
     branches: [main]        # rebuilds the site only; uses no searches
   workflow_dispatch:
@@ -27,20 +23,38 @@ permissions:
 concurrency: track-fares
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      task: ${{ steps.choose.outputs.task }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main         # a late run must see the newest saved prices
+      - id: choose
+        env:
+          TASK: ${{ github.event_name == 'push' && 'publish' || inputs.task }}
+        run: |
+          task=${TASK:-$(python3 -m flight_deals.schedule)}
+          test -n "$task"
+          echo "Task: $task"
+          echo "task=$task" >> "$GITHUB_OUTPUT"
+
   track:
+    needs: plan
+    if: ${{ needs.plan.outputs.task != 'none' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TASK: >-
-        ${{ github.event_name == 'push' && 'publish'
-        || inputs.task
-        || github.event.schedule == '47 15 1,15 * *' && 'nonstop'
-        || 'daily' }}
+      TASK: ${{ needs.plan.outputs.task }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -50,7 +64,7 @@ jobs:
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: python -m flight_deals.track ${{ github.event_name == 'schedule' && '--once-a-day' || '' }}
+        run: python -m flight_deals.track
 
       - name: Check nonstop flights
         if: ${{ env.TASK == 'nonstop' }}
@@ -91,10 +105,15 @@ jobs:
         id: deploy
         if: ${{ !cancelled() }}
 
-      - name: Alert the owner
-        if: ${{ failure() }}
-        env:
+  alert:
+    needs: [plan, track]
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python -m flight_deals.owner_alerts failed
+        run: python3 -m flight_deals.owner_alerts failed

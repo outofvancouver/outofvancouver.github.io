@@ -9,7 +9,7 @@ Checks fares from Vancouver to everywhere once a day and publishes the unusually
 3. Create a free [SerpApi](https://serpapi.com/users/sign_up) account. Add your key under **Settings > Secrets and variables > Actions** as `SERPAPI_KEY`. Secrets stay hidden even in a public repo.
 4. Open **Actions > Track fares and publish site > Run workflow**.
 
-The site is at <https://outofvancouver.github.io> and updates every morning.
+The site is at <https://outofvancouver.github.io> and updates once a day, usually in the morning.
 
 ### Optional: Telegram channel
 
@@ -47,6 +47,7 @@ Change any of this in `config.toml`. Prices and deals are saved in `data/`.
 
 | File in `flight_deals/` | Job |
 |---|---|
+| `schedule.py` | Decides what a scheduled run should do |
 | `track.py` | Runs the daily check |
 | `check_nonstops.py` | Finds places with nonstop flights, twice a month |
 | `serpapi.py` | Searches for fares |

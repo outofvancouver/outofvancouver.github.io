@@ -1,6 +1,7 @@
 site_title = "Out of Vancouver"
 site_url = "https://outofvancouver.github.io"
 timezone = "America/Vancouver"
+earliest_hour = 7          # scheduled checks, and so Telegram posts, wait until 7 am
 telegram_channel = "outofvancouver"   # without the @; leave empty to turn Telegram off
 roundup_day = "Sunday"     # when to post the cheapest fare in each region
 
