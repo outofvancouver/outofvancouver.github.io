@@ -1,88 +1,88 @@
 seen_on,region,airport,city,country,departs,returns,price,stops,airline
-2026-12-30,the rest of Canada,YYZ,Toronto,Canada,2027-01-28,2027-02-03,263.0,0,Flair Airlines
-2026-12-30,the rest of Canada,YUL,Montreal,Canada,2027-01-22,2027-01-28,239.0,0,Flair Airlines
-2026-12-30,the rest of Canada,YQB,Québec City,Canada,2027-06-03,2027-06-09,471.0,0,Air Canada
-2026-12-30,the rest of Canada,YYC,Calgary,Canada,2027-01-14,2027-01-21,148.0,0,Flair Airlines
-2026-12-30,the rest of Canada,YOW,Ottawa,Canada,2027-04-22,2027-04-28,422.0,0,Air Canada
-2026-12-30,the rest of Canada,YYJ,Victoria,Canada,2027-04-15,2027-04-22,147.0,0,Air North
-2026-12-30,the rest of Canada,YEG,Edmonton,Canada,2027-01-21,2027-01-27,135.0,0,Flair Airlines
-2026-12-30,the rest of Canada,YHZ,Halifax,Canada,2027-06-03,2027-06-09,419.0,0,WestJet
-2026-12-30,the rest of Canada,YWG,Winnipeg,Canada,2027-01-23,2027-01-30,169.0,0,Flair Airlines
-2026-12-30,the rest of Canada,YLW,Kelowna,Canada,2027-01-21,2027-01-27,156.0,0,WestJet
-2026-12-30,the rest of Canada,YTP,Tofino,Canada,2027-06-17,2027-06-23,364.0,0,Harbour Air Ltd.
-2026-12-30,the rest of Canada,YXE,Saskatoon,Canada,2027-01-21,2027-01-27,207.0,0,Air Canada
-2026-12-30,the rest of Canada,YHM,Hamilton,Canada,2027-01-21,2027-01-28,322.0,0,Porter Airlines
-2026-12-30,the rest of Canada,ZNA,Nanaimo,Canada,2027-03-04,2027-03-10,158.0,0,Harbour Air Ltd.
-2026-12-30,the rest of Canada,YXY,Whitehorse,Canada,2027-04-08,2027-04-15,513.0,0,Air North
-2026-12-30,the rest of Canada,YKA,Kamloops,Canada,2027-02-11,2027-02-17,325.0,0,Air Canada
-2026-12-30,the rest of Canada,YZF,Yellowknife,Canada,2027-04-01,2027-04-07,513.0,0,Air Canada
-2026-12-30,the rest of Canada,YQR,Regina,Canada,2027-02-11,2027-02-17,403.0,0,Air Canada
-2026-12-30,the rest of Canada,YXU,London,Canada,2027-06-03,2027-06-09,395.0,0,Porter Airlines
-2026-12-30,the rest of Canada,YBL,Campbell River,Canada,2027-03-11,2027-03-17,263.0,0,Pacific Coastal Airlines
-2026-12-30,the rest of Canada,YYF,Penticton,Canada,2027-04-01,2027-04-07,295.0,0,Pacific Coastal Airlines
-2026-12-30,the rest of Canada,YXS,Prince George,Canada,2027-01-28,2027-02-03,203.0,0,Air Canada
-2026-12-30,the rest of Canada,YPR,Prince Rupert,Canada,2027-01-21,2027-01-29,339.0,0,Air Canada
-2026-12-30,the rest of Canada,YXC,Cranbrook,Canada,2027-04-08,2027-04-15,170.0,0,Air Canada
-2026-12-30,the rest of Canada,YXJ,Fort St. John,Canada,2027-01-29,2027-02-05,251.0,0,WestJet
-2026-12-30,United States,LAX,Los Angeles,United States,2027-01-31,2027-02-06,232.0,0,Flair Airlines
-2026-12-30,United States,LAS,Las Vegas,United States,2027-04-23,2027-04-29,322.0,0,WestJet
-2026-12-30,United States,SFO,San Francisco,United States,2027-02-19,2027-02-26,246.0,0,Flair Airlines
-2026-12-30,United States,SEA,Seattle,United States,2027-01-21,2027-01-27,369.0,0,Air Canada
-2026-12-30,United States,SAN,San Diego,United States,2027-04-08,2027-04-14,488.0,0,Air Canada
-2026-12-30,United States,BOS,Boston,United States,2027-06-18,2027-06-27,784.0,0,JetBlue
-2026-12-30,United States,EWR,New York,United States,2027-01-21,2027-01-27,495.0,0,Air Canada
-2026-12-30,United States,ORD,Chicago,United States,2027-01-28,2027-02-03,535.0,0,Air Canada
-2026-12-30,United States,IAD,"Washington, D.C.",United States,2027-05-27,2027-06-02,782.0,0,United
-2026-12-30,United States,MIA,Miami,United States,2027-01-31,2027-02-09,606.0,0,Air Canada
-2026-12-30,United States,PDX,Portland,United States,2027-05-06,2027-05-12,545.0,0,Air Canada
-2026-12-30,United States,DEN,Denver,United States,2027-01-29,2027-02-04,782.0,0,Air Canada
-2026-12-30,United States,ATL,Atlanta,United States,2027-04-25,2027-05-04,648.0,0,WestJet
-2026-12-30,United States,AUS,Austin,United States,2027-06-03,2027-06-09,732.0,0,Air Canada
-2026-12-30,United States,IAH,Houston,United States,2027-01-29,2027-02-04,782.0,0,Air Canada
-2026-12-30,United States,DFW,Dallas,United States,2027-01-31,2027-02-09,784.0,0,American
-2026-12-30,United States,PHX,Phoenix,United States,2027-01-29,2027-02-04,244.0,0,Air Canada
-2026-12-30,United States,HNL,Honolulu,United States,2027-05-28,2027-06-03,408.0,0,Air Canada
-2026-12-30,United States,MIA,Fort Lauderdale,United States,2027-01-31,2027-02-09,606.0,0,Air Canada
-2026-12-30,United States,PSP,Palm Springs,United States,2027-01-31,2027-02-09,260.0,0,WestJet
-2026-12-30,United States,IAD,Baltimore,United States,2027-05-27,2027-06-02,782.0,0,United
-2026-12-30,United States,SLC,Salt Lake City,United States,2027-04-01,2027-04-07,1059.0,0,Delta
-2026-12-30,United States,DTW,Detroit,United States,2027-05-27,2027-06-02,999.0,0,WestJet
-2026-12-30,United States,MSP,Minneapolis,United States,2027-06-19,2027-06-26,665.0,0,Sun Country Airlines
-2026-12-30,United States,CLT,Charlotte,United States,2027-06-24,2027-07-01,1364.0,0,American
-2026-12-30,United States,ANC,Anchorage,United States,2027-05-07,2027-05-13,494.0,0,Air Canada
-2026-12-30,United States,SMF,Sacramento,United States,2027-02-04,2027-02-11,543.0,0,Air Canada
-2026-12-30,United States,KOA,Kailua-Kona,United States,2027-04-11,2027-04-18,417.0,0,Air Canada
-2026-12-30,Mexico,CUN,Cancún,Mexico,2027-01-09,2027-01-16,436.0,0,Flair Airlines
-2026-12-30,Mexico,MEX,Mexico City,Mexico,2027-01-17,2027-01-26,389.0,0,Flair Airlines
-2026-12-30,Mexico,PVR,Puerto Vallarta,Mexico,2027-06-12,2027-06-19,371.0,0,Flair Airlines
-2026-12-30,Mexico,GDL,Guadalajara,Mexico,2027-06-20,2027-06-29,409.0,0,Flair Airlines
-2026-12-30,Mexico,MZT,Mazatlán,Mexico,2027-03-08,2027-03-15,647.0,0,WestJet
-2026-12-30,Mexico,PXM,Puerto Escondido,Mexico,2027-01-01,2027-01-09,677.0,0,Air Canada
-2026-12-30,Mexico,MTY,Monterrey,Mexico,2027-02-18,2027-02-25,704.0,0,Air Canada
-2026-12-30,Mexico,SJD,San José del Cabo,Mexico,2027-03-04,2027-03-10,591.0,0,WestJet
-2026-12-30,Mexico,ZIH,Ixtapa,Mexico,2027-04-08,2027-04-15,729.0,0,Air Canada
-2026-12-30,Mexico,BJX,Leon,Mexico,2027-01-28,2027-02-04,454.0,0,Flair Airlines
-2026-12-30,Europe,LGW,London,United Kingdom,2027-06-03,2027-06-09,1030.0,0,British Airways
-2026-12-30,Europe,DUB,Dublin,Ireland,2027-04-01,2027-04-07,966.0,0,Air Canada
-2026-12-30,Europe,CDG,Paris,France,2027-02-04,2027-02-11,756.0,0,Air France
-2026-12-30,Europe,AMS,Amsterdam,Netherlands,2027-01-23,2027-01-30,1199.0,0,KLM
-2026-12-30,Europe,MUC,Munich,Germany,2027-04-19,2027-04-28,1083.0,0,Lufthansa
-2026-12-30,Europe,ZRH,Zürich,Switzerland,2027-05-02,2027-05-11,1187.0,0,Edelweiss Air
-2026-12-30,Europe,KEF,Reykjavík,Iceland,2027-04-05,2027-04-14,1023.0,0,Icelandair
-2026-12-30,Asia,DEL,New Delhi,India,2027-05-06,2027-05-12,1741.0,0,Air India
-2026-12-30,Asia,HKG,Hong Kong,Hong Kong,2027-01-21,2027-01-27,1127.0,0,Air Canada
-2026-12-30,Asia,SIN,Singapore,Singapore,2027-01-17,2027-01-23,1563.0,0,Air Canada
-2026-12-30,Asia,NRT,Tokyo,Japan,2027-01-18,2027-01-24,751.0,0,ZIPAIR Tokyo
-2026-12-30,Asia,BKK,Bangkok,Thailand,2027-02-11,2027-02-20,1510.0,0,Air Canada
-2026-12-30,Asia,ICN,Seoul,South Korea,2027-05-27,2027-06-02,1087.0,0,Trinity Airways
-2026-12-30,Asia,PEK,Beijing,China,2027-01-14,2027-01-21,1025.0,0,Air Canada
-2026-12-30,Asia,PVG,Shanghai,China,2027-03-01,2027-03-08,1100.0,0,Air Canada
-2026-12-30,Asia,KIX,Osaka,Japan,2027-02-05,2027-02-11,1385.0,0,Air Canada
-2026-12-30,Asia,TPE,Taipei City,Taiwan,2027-04-15,2027-04-21,1324.0,0,China Airlines
-2026-12-30,Asia,MNL,Manila,Philippines,2027-04-18,2027-04-25,1238.0,0,Philippine Airlines
-2026-12-30,Asia,CTS,Sapporo,Japan,2027-01-07,2027-01-15,1402.0,0,Air Canada
-2026-12-30,Oceania,SYD,Sydney,Australia,2027-04-04,2027-04-11,1981.0,0,Air Canada
-2026-12-30,Oceania,AKL,Auckland,New Zealand,2027-05-09,2027-05-17,1992.0,0,Air New Zealand
-2026-12-30,Oceania,BNE,Brisbane,Australia,2027-04-04,2027-04-11,1839.0,0,Air Canada
-2026-12-30,Oceania,KOA,Kailua-Kona,United States,2027-04-11,2027-04-18,417.0,0,Air Canada
-2026-12-30,Oceania,NAN,Nadi,Fiji,2027-02-25,2027-03-04,1534.0,0,Fiji Airways
+2027-01-01,the rest of Canada,YYZ,Toronto,Canada,2027-01-28,2027-02-03,263.0,0,Flair Airlines
+2027-01-01,the rest of Canada,YUL,Montreal,Canada,2027-01-29,2027-02-04,239.0,0,Flair Airlines
+2027-01-01,the rest of Canada,YQB,Québec City,Canada,2027-06-03,2027-06-09,538.0,0,Air Canada
+2027-01-01,the rest of Canada,YYC,Calgary,Canada,2027-01-28,2027-02-04,148.0,0,Flair Airlines
+2027-01-01,the rest of Canada,YOW,Ottawa,Canada,2027-01-23,2027-02-01,413.0,0,Air Canada
+2027-01-01,the rest of Canada,YYJ,Victoria,Canada,2027-07-01,2027-07-07,147.0,0,Air North
+2027-01-01,the rest of Canada,YEG,Edmonton,Canada,2027-02-11,2027-02-17,135.0,0,Flair Airlines
+2027-01-01,the rest of Canada,YHZ,Halifax,Canada,2027-05-06,2027-05-12,507.0,0,Air Canada
+2027-01-01,the rest of Canada,YWG,Winnipeg,Canada,2027-01-30,2027-02-06,193.0,0,Flair Airlines
+2027-01-01,the rest of Canada,YLW,Kelowna,Canada,2027-01-22,2027-01-28,158.0,0,Air Canada
+2027-01-01,the rest of Canada,YTP,Tofino,Canada,2027-06-17,2027-06-23,364.0,0,Harbour Air Ltd.
+2027-01-01,the rest of Canada,YXE,Saskatoon,Canada,2027-01-22,2027-01-28,212.0,0,Air Canada
+2027-01-01,the rest of Canada,YHM,Hamilton,Canada,2027-01-22,2027-01-28,335.0,0,Porter Airlines
+2027-01-01,the rest of Canada,ZNA,Nanaimo,Canada,2027-03-04,2027-03-10,158.0,0,Harbour Air Ltd.
+2027-01-01,the rest of Canada,YXY,Whitehorse,Canada,2027-04-08,2027-04-15,513.0,0,Air North
+2027-01-01,the rest of Canada,YKA,Kamloops,Canada,2027-02-11,2027-02-17,325.0,0,Air Canada
+2027-01-01,the rest of Canada,YZF,Yellowknife,Canada,2027-04-01,2027-04-07,513.0,0,Air Canada
+2027-01-01,the rest of Canada,YQR,Regina,Canada,2027-02-11,2027-02-17,398.0,0,Air Canada
+2027-01-01,the rest of Canada,YXU,London,Canada,2027-04-12,2027-04-18,429.0,0,Porter Airlines
+2027-01-01,the rest of Canada,YBL,Campbell River,Canada,2027-03-11,2027-03-17,263.0,0,Pacific Coastal Airlines
+2027-01-01,the rest of Canada,YYF,Penticton,Canada,2027-02-18,2027-02-24,270.0,0,Pacific Coastal Airlines
+2027-01-01,the rest of Canada,YXS,Prince George,Canada,2027-01-28,2027-02-03,214.0,0,Air Canada
+2027-01-01,the rest of Canada,YPR,Prince Rupert,Canada,2027-01-28,2027-02-03,339.0,0,Air Canada
+2027-01-01,the rest of Canada,YXC,Cranbrook,Canada,2027-02-18,2027-02-25,195.0,0,WestJet
+2027-01-01,the rest of Canada,YXJ,Fort St. John,Canada,2027-01-28,2027-02-04,251.0,0,Air Canada
+2027-01-01,United States,LAX,Los Angeles,United States,2027-01-31,2027-02-06,216.0,0,Flair Airlines
+2027-01-01,United States,LAS,Las Vegas,United States,2027-04-16,2027-04-23,316.0,0,WestJet
+2027-01-01,United States,SFO,San Francisco,United States,2027-03-05,2027-03-12,260.0,0,Flair Airlines
+2027-01-01,United States,SEA,Seattle,United States,2027-01-22,2027-01-28,371.0,0,Air Canada
+2027-01-01,United States,SAN,San Diego,United States,2027-04-08,2027-04-14,491.0,0,Air Canada
+2027-01-01,United States,BOS,Boston,United States,2027-07-01,2027-07-07,784.0,0,JetBlue
+2027-01-01,United States,EWR,New York,United States,2027-04-08,2027-04-14,497.0,0,Air Canada
+2027-01-01,United States,ORD,Chicago,United States,2027-01-28,2027-02-03,538.0,0,Air Canada
+2027-01-01,United States,IAD,"Washington, D.C.",United States,2027-05-27,2027-06-02,785.0,0,United
+2027-01-01,United States,MIA,Miami,United States,2027-01-31,2027-02-09,608.0,0,Air Canada
+2027-01-01,United States,PDX,Portland,United States,2027-05-06,2027-05-12,548.0,0,Air Canada
+2027-01-01,United States,DEN,Denver,United States,2027-02-04,2027-02-10,785.0,0,Air Canada
+2027-01-01,United States,ATL,Atlanta,United States,2027-04-25,2027-05-04,642.0,0,WestJet
+2027-01-01,United States,AUS,Austin,United States,2027-06-03,2027-06-09,734.0,0,Air Canada
+2027-01-01,United States,IAH,Houston,United States,2027-02-04,2027-02-10,785.0,0,Air Canada
+2027-01-01,United States,DFW,Dallas,United States,2027-02-04,2027-02-10,787.0,0,American
+2027-01-01,United States,PHX,Phoenix,United States,2027-01-30,2027-02-05,247.0,0,WestJet
+2027-01-01,United States,HNL,Honolulu,United States,2027-04-10,2027-04-16,403.0,0,WestJet
+2027-01-01,United States,MIA,Fort Lauderdale,United States,2027-01-31,2027-02-09,608.0,0,Air Canada
+2027-01-01,United States,PSP,Palm Springs,United States,2027-02-22,2027-03-03,247.0,0,WestJet
+2027-01-01,United States,IAD,Baltimore,United States,2027-05-27,2027-06-02,785.0,0,United
+2027-01-01,United States,SLC,Salt Lake City,United States,2027-04-08,2027-04-14,1062.0,0,Delta
+2027-01-01,United States,DTW,Detroit,United States,2027-05-27,2027-06-02,1001.0,0,WestJet
+2027-01-01,United States,MSP,Minneapolis,United States,2027-06-19,2027-06-26,666.0,0,Sun Country Airlines
+2027-01-01,United States,CLT,Charlotte,United States,2027-05-28,2027-06-06,1438.0,0,American
+2027-01-01,United States,ANC,Anchorage,United States,2027-05-07,2027-05-13,497.0,0,Air Canada
+2027-01-01,United States,SMF,Sacramento,United States,2027-02-04,2027-02-11,546.0,0,Air Canada
+2027-01-01,United States,KOA,Kailua-Kona,United States,2027-04-11,2027-04-18,420.0,0,Air Canada
+2027-01-01,Mexico,CUN,Cancún,Mexico,2027-01-11,2027-01-19,459.0,0,Flair Airlines
+2027-01-01,Mexico,MEX,Mexico City,Mexico,2027-01-29,2027-02-06,446.0,0,Flair Airlines
+2027-01-01,Mexico,PVR,Puerto Vallarta,Mexico,2027-05-29,2027-06-05,371.0,0,Flair Airlines
+2027-01-01,Mexico,GDL,Guadalajara,Mexico,2027-05-22,2027-05-29,430.0,0,Flair Airlines
+2027-01-01,Mexico,MZT,Mazatlán,Mexico,2027-03-08,2027-03-15,643.0,0,WestJet
+2027-01-01,Mexico,PXM,Puerto Escondido,Mexico,2027-01-08,2027-01-16,689.0,0,Air Canada
+2027-01-01,Mexico,MTY,Monterrey,Mexico,2027-02-18,2027-02-25,699.0,0,Air Canada
+2027-01-01,Mexico,SJD,San José del Cabo,Mexico,2027-03-04,2027-03-10,585.0,0,WestJet
+2027-01-01,Mexico,ZIH,Ixtapa,Mexico,2027-04-08,2027-04-15,725.0,0,Air Canada
+2027-01-01,Mexico,BJX,Leon,Mexico,2027-02-04,2027-02-11,425.0,0,Flair Airlines
+2027-01-01,Europe,LGW,London,United Kingdom,2027-06-03,2027-06-09,1031.0,0,British Airways
+2027-01-01,Europe,DUB,Dublin,Ireland,2027-04-01,2027-04-07,966.0,0,Air Canada
+2027-01-01,Europe,CDG,Paris,France,2027-02-04,2027-02-11,755.0,0,Air France
+2027-01-01,Europe,AMS,Amsterdam,Netherlands,2027-01-23,2027-01-30,1199.0,0,KLM
+2027-01-01,Europe,MUC,Munich,Germany,2027-04-19,2027-04-28,1083.0,0,Lufthansa
+2027-01-01,Europe,ZRH,Zürich,Switzerland,2027-05-02,2027-05-11,1187.0,0,Edelweiss Air
+2027-01-01,Europe,KEF,Reykjavík,Iceland,2027-04-05,2027-04-14,1023.0,0,Icelandair
+2027-01-01,Asia,DEL,New Delhi,India,2027-05-06,2027-05-12,1744.0,0,Air India
+2027-01-01,Asia,HKG,Hong Kong,Hong Kong,2027-04-08,2027-04-14,1054.0,0,Air Canada
+2027-01-01,Asia,SIN,Singapore,Singapore,2027-01-03,2027-01-12,2100.0,0,Air Canada
+2027-01-01,Asia,NRT,Tokyo,Japan,2027-01-18,2027-01-24,751.0,0,ZIPAIR Tokyo
+2027-01-01,Asia,BKK,Bangkok,Thailand,2027-02-19,2027-02-25,1592.0,0,Air Canada
+2027-01-01,Asia,ICN,Seoul,South Korea,2027-02-05,2027-02-11,1002.0,0,Trinity Airways
+2027-01-01,Asia,PEK,Beijing,China,2027-01-14,2027-01-21,1026.0,0,Air Canada
+2027-01-01,Asia,PVG,Shanghai,China,2027-03-01,2027-03-08,1101.0,0,Air Canada
+2027-01-01,Asia,KIX,Osaka,Japan,2027-02-05,2027-02-11,1467.0,0,Air Canada
+2027-01-01,Asia,TPE,Taipei City,Taiwan,2027-04-29,2027-05-05,1324.0,0,China Airlines
+2027-01-01,Asia,MNL,Manila,Philippines,2027-04-18,2027-04-26,1238.0,0,Philippine Airlines
+2027-01-01,Asia,CTS,Sapporo,Japan,2027-01-07,2027-01-15,1484.0,0,Air Canada
+2027-01-01,Oceania,SYD,Sydney,Australia,2027-04-04,2027-04-11,1981.0,0,Air Canada
+2027-01-01,Oceania,AKL,Auckland,New Zealand,2027-05-09,2027-05-17,1992.0,0,Air New Zealand
+2027-01-01,Oceania,BNE,Brisbane,Australia,2027-04-04,2027-04-11,1840.0,0,Air Canada
+2027-01-01,Oceania,KOA,Kailua-Kona,United States,2027-04-11,2027-04-18,420.0,0,Air Canada
+2027-01-01,Oceania,NAN,Nadi,Fiji,2027-02-25,2027-03-04,1534.0,0,Fiji Airways
